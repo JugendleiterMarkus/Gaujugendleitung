@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Schützengau Grafenau – Jugendveranstaltungen (Demo)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Font: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        bssb: {
+                            blue: '#004A8F',
+                            dark: '#002D5A',
+                            light: '#EBF3FA',
+                            accent: '#D97706'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-100 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+    <!-- Obere BSSB / Gau-Leiste -->
+    <div class="bg-bssb-dark text-white text-xs py-2 px-4 border-b border-blue-900">
+        <div class="max-w-6xl mx-auto flex flex-wrap justify-between items-center gap-2">
+            <div class="flex items-center space-x-2">
+                <span class="inline-block w-2 h-2 rounded-full bg-emerald-400"></span>
+                <span class="font-medium tracking-wide uppercase text-blue-200">Bayerischer Sportschützenbund e.V. • Bezirk Niederbayern</span>
+            </div>
+            <div class="flex items-center space-x-4 text-blue-200">
+                <span class="bg-blue-900/80 px-2.5 py-0.5 rounded-full text-amber-300 font-semibold">Interaktiver Prototyp / Erweiterungsmodul</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header / Hauptnavigation im Stil des BSSB-Baukastens -->
+    <header class="bg-white shadow-sm sticky top-0 z-30 border-b border-slate-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="flex justify-between items-center py-4">
+                <!-- Logo & Titel -->
+                <div class="flex items-center space-x-3.5 cursor-pointer" onclick="navigateTo('jugend-start')">
+                    <div class="w-12 h-12 rounded-xl bg-bssb-blue flex items-center justify-center text-white shadow-md shrink-0">
+                        <!-- Stilisiertes Schützen-Zielscheiben / Wappen SVG -->
+                        <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="9" />
+                            <circle cx="12" cy="12" r="5" />
+                            <circle cx="12" cy="12" r="1.5" fill="currentColor" />
+                            <line x1="12" y1="1" x2="12" y2="4" />
+                            <line x1="12" y1="20" x2="12" y2="23" />
+                            <line x1="1" y1="12" x2="4" y2="12" />
+                            <line x1="20" y1="12" x2="23" y2="12" />
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="block text-xs font-bold uppercase tracking-wider text-bssb-blue">Schützengau Grafenau</span>
+                        <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 leading-tight">Gaujugend &amp; Sportportal</h1>
+                    </div>
+                </div>
+
+                <!-- Simulierte BSSB-Menüleiste (Desktop) -->
+                <nav class="hidden md:flex items-center space-x-1 text-sm font-semibold">
+                    <button onclick="showToast('Startseite im BSSB-Baukasten (Demo-Fokus liegt auf dem Reiter Jugend)')" class="px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-bssb-blue transition">Startseite</button>
+                    <button onclick="showToast('Bereich Der Gau im BSSB-Baukasten')" class="px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-bssb-blue transition">Der Gau</button>
+                    <button onclick="showToast('Bereich Sport & RWK im BSSB-Baukasten')" class="px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-bssb-blue transition">Sport</button>
+                    <button onclick="navigateTo('jugend-start')" class="px-3.5 py-2 rounded-lg bg-bssb-blue text-white shadow-sm transition">Jugend</button>
+                    <button onclick="showToast('Terminkalender im BSSB-Baukasten')" class="px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-bssb-blue transition">Termine</button>
+                    <button onclick="showToast('Downloads & Formulare im BSSB-Baukasten')" class="px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-bssb-blue transition">Downloads</button>
+                </nav>
+
+                <!-- Status-Badge rechts -->
+                <div id="header-user-badge" class="hidden items-center space-x-2 bg-bssb-light border border-blue-200 px-3 py-1.5 rounded-xl">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                    <span id="header-club-short" class="text-xs font-bold text-bssb-dark">Angemeldet</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Breadcrumb-Leiste -->
+    <div class="bg-slate-200/70 border-b border-slate-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
+            <div class="flex items-center space-x-1.5" id="breadcrumb-container">
+                <span class="font-medium text-slate-500">Schützengau Grafenau</span>
+                <span>/</span>
+                <button onclick="navigateTo('jugend-start')" class="font-semibold text-bssb-blue hover:underline">Jugend</button>
+                <span id="breadcrumb-extra" class="hidden"></span>
+            </div>
+            <div class="text-slate-500">
+                Klickpfad-Demo: <span class="font-semibold text-slate-700" id="step-indicator">Schritt 1 von 4 – Jugend-Übersicht</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hauptinhalt -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 py-8">
+
+        <!-- ========================================================= -->
+        <!-- ANSICHT 1: JUGEND-REITER (EINSTIEGSSEITE IM BSSB-SYSTEM)  -->
+        <!-- ========================================================= -->
+        <section id="view-jugend-start" class="space-y-8">
+            <!-- Hero-Banner im BSSB-Stil -->
+            <div class="bg-gradient-to-r from-bssb-dark via-bssb-blue to-blue-700 rounded-2xl p-6 sm:p-10 text-white shadow-lg relative overflow-hidden">
+                <div class="relative z-10 max-w-3xl space-y-4">
+                    <span class="inline-block bg-white/15 backdrop-blur-sm text-blue-100 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full">
+                        Gaujugend Grafenau
+                    </span>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+                        Nachwuchsförderung, Wettkämpfe &amp; Gemeinschaft im Schützengau Grafenau
+                    </h2>
+                    <p class="text-blue-100 text-sm sm:text-base leading-relaxed">
+                        Willkommen im Jugendbereich des Schützengaus Grafenau. Hier finden Vereine, Jugendleiter und Jungschützen alle Informationen zu Jugendfernwettkämpfen, dem Jugendpokal sowie unseren traditionellen Gau-Veranstaltungen.
+                    </p>
+                    <div class="pt-2 flex flex-wrap items-center gap-4">
+                        <!-- DIE GEWÜNSCHTE SCHALTFLÄCHE -->
+                        <button onclick="navigateTo('login')" class="inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 active:bg-amber-600 text-slate-950 font-extrabold text-sm sm:text-base shadow-lg hover:shadow-xl transition transform hover:-translate-y-0.5 focus:outline-none focus:ring-4 focus:ring-amber-300">
+                            <svg class="w-5 h-5 mr-2.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1" />
+                            </svg>
+                            Anmeldung Jugendveranstaltungen
+                        </button>
+                        <button onclick="showToast('Hier würden im BSSB-Baukasten die allgemeinen Jugend-Ausschreibungen als PDF verlinkt.')" class="inline-flex items-center justify-center px-5 py-3.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm border border-white/25 transition">
+                            Ausschreibungen ansehen
+                        </button>
+                    </div>
+                </div>
+                <!-- Dekorative Zielscheiben-Ringe rechts -->
+                <div class="hidden lg:block absolute -right-12 -bottom-12 w-72 h-72 rounded-full border-[18px] border-white/10 pointer-events-none"></div>
+                <div class="hidden lg:block absolute right-4 bottom-4 w-40 h-40 rounded-full border-[14px] border-white/10 pointer-events-none"></div>
+            </div>
+
+            <!-- Typische BSSB-Baukasten-Kacheln darunter zur realistischen Einbettung -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Hauptspalte: Aktuelle Jugend-Meldungen -->
+                <div class="lg:col-span-2 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-lg font-bold text-slate-900">Aktuelles aus der Gaujugend</h3>
+                        <span class="text-xs font-semibold text-bssb-blue bg-bssb-light px-2.5 py-1 rounded-lg">BSSB News-Stream</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <article class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 flex flex-col justify-between">
+                            <div>
+                                <span class="text-xs font-semibold text-bssb-blue uppercase">Wettkampfbetrieb</span>
+                                <h4 class="font-bold text-slate-900 mt-1 mb-2">Start der Jugendfernwettkämpfe – Online-Meldung geöffnet</h4>
+                                <p class="text-sm text-slate-600 leading-relaxed">
+                                    Ab sofort können alle Mitgliedsvereine ihre Jungschützen bequem über das neue Online-Portal mit Vereinsnummer und Passwort melden.
+                                </p>
+                            </div>
+                            <div class="mt-4 pt-3 border-t border-slate-100 flex justify-between items-center text-xs text-slate-500">
+                                <span>Gaujugendleitung</span>
+                                <button onclick="navigateTo('login')" class="font-bold text-bssb-blue hover:underline">Zur Anmeldung &rarr;</button>
+                            </div>
+                        </article>
+
+                        <article class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 flex flex-col justify-between">
+                            <div>
+                                <span class="text-xs font-semibold text-emerald-700 uppercase">Veranstaltung</span>
+                                <h4 class="font-bold text-slate-900 mt-1 mb-2">Vorbereitung auf das traditionelle Nikolausschießen</h4>
+                                <p class="text-sm text-slate-600 leading-relaxed">
+                                    Auch in diesem Jahr lädt die Gaujugend alle Schülerinnen, Schüler und Jugendlichen zum beliebten Nikolausschießen ein.
+                                </p>
+                            </div>
+                            <div class="mt-4 pt-3 border-t border-slate-100 flex justify-between items-center text-xs text-slate-500">
+                                <span>Terminhinweis</span>
+                                <button onclick="navigateTo('login')" class="font-bold text-bssb-blue hover:underline">Vereinszugang &rarr;</button>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+
+                <!-- Seitenleiste: Schnellzugriff & Kontakt -->
+                <aside class="space-y-4">
+                    <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-4">
+                        <h3 class="text-base font-bold text-slate-900 border-b border-slate-100 pb-2.5">Vereins-Meldeportal</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Für die Meldung zu Gau-Jugendveranstaltungen benötigen Jugendleiter die <strong>BSSB-Vereinsnummer</strong> sowie das zugewiesene <strong>Vereinspasswort</strong>.
+                        </p>
+                        <button onclick="navigateTo('login')" class="w-full py-3 px-4 rounded-xl bg-bssb-blue hover:bg-bssb-dark text-white font-bold text-sm transition shadow-sm flex items-center justify-center gap-2">
+                            <span>Anmeldung Jugendveranstaltungen</span>
+                            <span>&rarr;</span>
+                        </button>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-2">
+                        <h3 class="text-base font-bold text-slate-900">Gaujugendleitung</h3>
+                        <p class="text-xs text-slate-500">Ansprechpartner für Rückfragen zur Anmeldung:</p>
+                        <div class="pt-1 text-sm">
+                            <p class="font-semibold text-slate-800">1. Gaujugendleiter/in</p>
+                            <p class="text-slate-600 text-xs">jugend@schuetzengau-grafenau.de</p>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- ANSICHT 2: ANMELDEOBERFLÄCHE (VEREINS-LOGIN)              -->
+        <!-- ========================================================= -->
+        <section id="view-login" class="hidden max-w-lg mx-auto">
+            <div class="bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden">
+                <!-- Karten-Header -->
+                <div class="bg-bssb-blue px-6 py-6 text-white">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold uppercase tracking-wider text-blue-200">Gaujugend Grafenau</span>
+                        <span class="text-xs bg-white/15 px-2.5 py-0.5 rounded-full">Vereinszugang</span>
+                    </div>
+                    <h2 class="text-2xl font-extrabold mt-1">Anmeldung Jugendveranstaltungen</h2>
+                    <p class="text-sm text-blue-100 mt-1">Bitte melden Sie sich mit Ihrer Vereinsnummer und Ihrem Passwort an.</p>
+                </div>
+
+                <!-- Login-Formular -->
+                <form id="login-form" onsubmit="handleLogin(event)" class="p-6 sm:p-8 space-y-5">
+                    <!-- Fehlermeldung (falls falsch eingegeben) -->
+                    <div id="login-error" class="hidden bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-xl text-sm font-medium">
+                        Unbekannte Vereinsnummer oder falsches Passwort. Bitte prüfen Sie Ihre Eingabe oder nutzen Sie die Demo-Daten unten.
+                    </div>
+
+                    <div>
+                        <label for="vereinsnummer" class="block text-sm font-bold text-slate-700 mb-1.5">
+                            Vereinsnummer (BSSB)
+                        </label>
+                        <input
+                            type="text"
+                            id="vereinsnummer"
+                            name="vereinsnummer"
+                            inputmode="numeric"
+                            placeholder="z. B. 2040101"
+                            required
+                            class="w-full px-4 py-3 rounded-xl border border-slate-300 text-slate-900 font-medium focus:outline-none focus:ring-2 focus:ring-bssb-blue focus:border-bssb-blue transition"
+                        >
+                    </div>
+
+                    <div>
+                        <label for="passwort" class="block text-sm font-bold text-slate-700 mb-1.5">
+                            Passwort
+                        </label>
+                        <div class="relative">
+                            <input
+                                type="password"
+                                id="passwort"
+                                name="passwort"
+                                placeholder="Vereinspasswort eingeben"
+                                required
+                                class="w-full px-4 py-3 rounded-xl border border-slate-300 text-slate-900 font-medium focus:outline-none focus:ring-2 focus:ring-bssb-blue focus:border-bssb-blue transition pr-12"
+                            >
+                            <button type="button" onclick="togglePasswordVisibility()" class="absolute inset-y-0 right-0 px-3.5 text-slate-400 hover:text-slate-700 text-xs font-semibold">
+                                Zeigen
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="pt-1 flex flex-col sm:flex-row items-center gap-3">
+                        <button type="submit" class="w-full sm:flex-1 py-3.5 px-6 rounded-xl bg-bssb-blue hover:bg-bssb-dark text-white font-extrabold text-sm shadow-md transition focus:outline-none focus:ring-4 focus:ring-blue-200">
+                            Anmelden
+                        </button>
+                        <button type="button" onclick="navigateTo('jugend-start')" class="w-full sm:w-auto py-3.5 px-5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition">
+                            Zurück
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Demo-Hilfsbox für schnelles Testen verschiedener Vereine -->
+                <div class="bg-slate-50 border-t border-slate-200 px-6 py-4 space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Demo-Testzugänge (1-Klick-Auswahl)</span>
+                        <span class="text-xs text-slate-500">Passwort: <code class="bg-slate-200 px-1.5 py-0.5 rounded font-mono text-slate-800">demo</code></span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <button type="button" onclick="fillDemoCredentials('2040101', 'demo')" class="text-left p-2.5 rounded-xl bg-white hover:bg-bssb-light border border-slate-200 hover:border-bssb-blue transition text-xs">
+                            <span class="font-bold text-bssb-dark block">2040101</span>
+                            <span class="text-slate-600">SG Grafenau e.V.</span>
+                        </button>
+                        <button type="button" onclick="fillDemoCredentials('2040108', 'demo')" class="text-left p-2.5 rounded-xl bg-white hover:bg-bssb-light border border-slate-200 hover:border-bssb-blue transition text-xs">
+                            <span class="font-bold text-bssb-dark block">2040108</span>
+                            <span class="text-slate-600">SV Schönberg e.V.</span>
+                        </button>
+                        <button type="button" onclick="fillDemoCredentials('2040114', 'demo')" class="text-left p-2.5 rounded-xl bg-white hover:bg-bssb-light border border-slate-200 hover:border-bssb-blue transition text-xs">
+                            <span class="font-bold text-bssb-dark block">2040114</span>
+                            <span class="text-slate-600">FSG Spiegelau e.V.</span>
+                        </button>
+                        <button type="button" onclick="fillDemoCredentials('2040122', 'demo')" class="text-left p-2.5 rounded-xl bg-white hover:bg-bssb-light border border-slate-200 hover:border-bssb-blue transition text-xs">
+                            <span class="font-bold text-bssb-dark block">2040122</span>
+                            <span class="text-slate-600">SSV Innernzell e.V.</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- ANSICHT 3: VEREINSSEITE MIT DEN DREI VERANSTALTUNGEN      -->
+        <!-- ========================================================= -->
+        <section id="view-club-dashboard" class="hidden space-y-8">
+            <!-- Vereins-Kopfzeile mit dem Vereinsnamen als prominente Überschrift -->
+            <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="space-y-1">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-bold bg-bssb-light text-bssb-blue">
+                            Vereins-Nr.: <span id="club-number-display" class="ml-1 font-mono">2040101</span>
+                        </span>
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                            Erfolgreich angemeldet
+                        </span>
+                    </div>
+                    <!-- VEREINSNAME ALS ÜBERSCHRIFT -->
+                    <h2 id="club-name-heading" class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight pt-1">
+                        Schützengesellschaft Grafenau e.V.
+                    </h2>
+                    <p class="text-sm text-slate-600">
+                        Bitte wählen Sie unten die gewünschte Jugendveranstaltung für Ihre Vereinsmeldung aus:
+                    </p>
+                </div>
+
+                <div class="shrink-0">
+                    <button onclick="handleLogout()" class="inline-flex items-center justify-center px-4 py-2.5 rounded-xl border border-slate-300 bg-slate-50 hover:bg-red-50 hover:border-red-200 hover:text-red-700 text-slate-700 font-semibold text-sm transition">
+                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                        </svg>
+                        Abmelden
+                    </button>
+                </div>
+            </div>
+
+            <!-- DIE DREI SCHALTFLÄCHEN FÜR DIE VERANSTALTUNGEN -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- 1. Jugendfernwettkämpfe -->
+                <button onclick="openEventDetail('Jugendfernwettkämpfe')" class="group text-left bg-white hover:bg-bssb-blue rounded-2xl p-6 sm:p-7 shadow-sm hover:shadow-xl border-2 border-slate-200 hover:border-bssb-blue transition-all duration-200 flex flex-col justify-between focus:outline-none focus:ring-4 focus:ring-blue-200">
+                    <div class="space-y-4">
+                        <div class="w-14 h-14 rounded-2xl bg-bssb-light group-hover:bg-white/15 text-bssb-blue group-hover:text-white flex items-center justify-center transition">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="9" />
+                                <circle cx="12" cy="12" r="4" />
+                                <line x1="12" y1="2" x2="12" y2="6" />
+                                <line x1="12" y1="18" x2="12" y2="22" />
+                            </svg>
+                        </div>
+                        <div>
+                            <span class="inline-block text-xs font-bold uppercase tracking-wider text-emerald-700 group-hover:text-amber-300 mb-1">
+                                Meldung geöffnet
+                            </span>
+                            <h3 class="text-xl font-extrabold text-slate-900 group-hover:text-white transition">
+                                Jugendfernwettkämpfe
+                            </h3>
+                            <p class="text-sm text-slate-600 group-hover:text-blue-100 mt-2 leading-relaxed transition">
+                                Mannschafts- und Einzelmeldungen für die Runden der Gau-Jugendfernwettkämpfe (Lichtgewehr, Luftgewehr, Luftpistole).
+                            </p>
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-100 group-hover:border-white/20 flex items-center justify-between text-sm font-bold text-bssb-blue group-hover:text-white transition">
+                        <span class="flex items-center gap-2">
+                            <span>Zur Anmeldung</span>
+                            <span id="badge-count-jfwk" class="px-2 py-0.5 rounded-full text-xs bg-bssb-light text-bssb-dark group-hover:bg-white group-hover:text-bssb-blue font-extrabold whitespace-nowrap">0 gemeldet</span>
+                        </span>
+                        <span class="transform group-hover:translate-x-1 transition">&rarr;</span>
+                    </div>
+                </button>
+
+                <!-- 2. Jugendpokal -->
+                <button onclick="openEventDetail('Jugendpokal')" class="group text-left bg-white hover:bg-bssb-blue rounded-2xl p-6 sm:p-7 shadow-sm hover:shadow-xl border-2 border-slate-200 hover:border-bssb-blue transition-all duration-200 flex flex-col justify-between focus:outline-none focus:ring-4 focus:ring-blue-200">
+                    <div class="space-y-4">
+                        <div class="w-14 h-14 rounded-2xl bg-amber-50 group-hover:bg-white/15 text-amber-600 group-hover:text-white flex items-center justify-center transition">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M8 21h8m-4-4v4m-5-9a5 5 0 01-3-4.58V5h3m10 7a5 5 0 003-4.58V5h-3M7 5h10v5a5 5 0 01-10 0V5z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <span class="inline-block text-xs font-bold uppercase tracking-wider text-emerald-700 group-hover:text-amber-300 mb-1">
+                                Meldung geöffnet
+                            </span>
+                            <h3 class="text-xl font-extrabold text-slate-900 group-hover:text-white transition">
+                                Jugendpokal
+                            </h3>
+                            <p class="text-sm text-slate-600 group-hover:text-blue-100 mt-2 leading-relaxed transition">
+                                Vereinsmeldung der Schützinnen und Schützen für den traditionellen Gau-Jugendpokal nach Altersklassen.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-100 group-hover:border-white/20 flex items-center justify-between text-sm font-bold text-bssb-blue group-hover:text-white transition">
+                        <span class="flex items-center gap-2">
+                            <span>Zur Anmeldung</span>
+                            <span id="badge-count-pokal" class="px-2 py-0.5 rounded-full text-xs bg-bssb-light text-bssb-dark group-hover:bg-white group-hover:text-bssb-blue font-extrabold whitespace-nowrap">0 gemeldet</span>
+                        </span>
+                        <span class="transform group-hover:translate-x-1 transition">&rarr;</span>
+                    </div>
+                </button>
+
+                <!-- 3. Nikolausschießen -->
+                <button onclick="openEventDetail('Nikolausschießen')" class="group text-left bg-white hover:bg-bssb-blue rounded-2xl p-6 sm:p-7 shadow-sm hover:shadow-xl border-2 border-slate-200 hover:border-bssb-blue transition-all duration-200 flex flex-col justify-between focus:outline-none focus:ring-4 focus:ring-blue-200">
+                    <div class="space-y-4">
+                        <div class="w-14 h-14 rounded-2xl bg-red-50 group-hover:bg-white/15 text-red-600 group-hover:text-white flex items-center justify-center transition">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7" />
+                            </svg>
+                        </div>
+                        <div>
+                            <span class="inline-block text-xs font-bold uppercase tracking-wider text-emerald-700 group-hover:text-amber-300 mb-1">
+                                Meldung geöffnet
+                            </span>
+                            <h3 class="text-xl font-extrabold text-slate-900 group-hover:text-white transition">
+                                Nikolausschießen
+                            </h3>
+                            <p class="text-sm text-slate-600 group-hover:text-blue-100 mt-2 leading-relaxed transition">
+                                Teilnehmermeldung und Standwunsch-Angabe für das jährliche Nikolausschießen der Gaujugend Grafenau.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-100 group-hover:border-white/20 flex items-center justify-between text-sm font-bold text-bssb-blue group-hover:text-white transition">
+                        <span class="flex items-center gap-2">
+                            <span>Zur Anmeldung</span>
+                            <span id="badge-count-nikolaus" class="px-2 py-0.5 rounded-full text-xs bg-bssb-light text-bssb-dark group-hover:bg-white group-hover:text-bssb-blue font-extrabold whitespace-nowrap">0 gemeldet</span>
+                        </span>
+                        <span class="transform group-hover:translate-x-1 transition">&rarr;</span>
+                    </div>
+                </button>
+            </div>
+
+            <!-- Info-Leiste Vereins-Backup & Demo-Reset -->
+            <div class="bg-slate-200/70 rounded-2xl p-4 sm:px-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border border-slate-300/80 text-xs text-slate-600">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-bssb-blue shrink-0"></span>
+                    <span>
+                        <strong>Vereins-Stammdaten-Backup aktiv:</strong> Aktuell sind <strong id="club-backup-count" class="text-slate-900">0 Schützen</strong> im Backup dieses Vereins gespeichert und für alle Wettbewerbe abrufbar.
+                    </span>
+                </div>
+                <button onclick="resetDemoData()" class="px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 font-semibold whitespace-nowrap transition">
+                    Demo-Daten zurücksetzen
+                </button>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- ANSICHT 4: MELDEFORMULAR DER GEWÄHLTEN VERANSTALTUNG      -->
+        <!-- ========================================================= -->
+        <section id="view-event-detail" class="hidden space-y-6">
+            <div class="bg-white rounded-2xl p-5 sm:p-8 shadow-sm border border-slate-200 space-y-6">
+                <!-- Kopfzeile -->
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-200 pb-5">
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="text-xs font-bold uppercase tracking-wider text-bssb-blue" id="detail-club-label">
+                                Schützengesellschaft Grafenau e.V. (2040101)
+                            </span>
+                            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 whitespace-nowrap" id="detail-registered-badge">
+                                0 Schützen gemeldet
+                            </span>
+                        </div>
+                        <h2 id="detail-event-title" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">
+                            Jugendfernwettkämpfe – Teilnehmermeldung
+                        </h2>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-3 shrink-0">
+                        <button onclick="openAddShooterModal()" class="inline-flex items-center justify-center px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 active:bg-amber-600 text-slate-950 font-extrabold text-sm shadow-md transition whitespace-nowrap">
+                            <svg class="w-5 h-5 mr-2 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                            </svg>
+                            Neuen Schützen hinzufügen
+                        </button>
+                        <button onclick="navigateTo('club-dashboard')" class="inline-flex items-center justify-center px-4 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm transition whitespace-nowrap">
+                            &larr; Zurück zur Übersicht
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Kompakte Tabelle der bereits gemeldeten Schützen -->
+                <div class="space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h3 class="text-base font-bold text-slate-900">
+                            Aktuell gemeldete Schützinnen &amp; Schützen
+                        </h3>
+                        <span class="text-xs text-slate-500">
+                            Jede Erstmeldung wird automatisch im Vereins-Backup gesichert.
+                        </span>
+                    </div>
+
+                    <!-- Leer-Zustand, falls noch keine Schützen für diesen Wettbewerb gemeldet wurden -->
+                    <div id="empty-registrations-box" class="hidden bg-slate-50 border-2 border-dashed border-slate-300 rounded-2xl p-8 text-center space-y-3">
+                        <div class="w-12 h-12 rounded-2xl bg-bssb-light text-bssb-blue mx-auto flex items-center justify-center">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+                            </svg>
+                        </div>
+                        <div class="max-w-md mx-auto space-y-1">
+                            <h4 class="font-bold text-slate-900 text-base">Noch keine Schützen für diesen Wettbewerb gemeldet</h4>
+                            <p class="text-sm text-slate-600">
+                                Klicken Sie auf <strong>„+ Neuen Schützen hinzufügen“</strong>, um bereits bekannte Schützen aus Ihrem Vereins-Backup zu übernehmen oder neue Schützen erstmalig zu erfassen.
+                            </p>
+                        </div>
+                        <div class="pt-1">
+                            <button onclick="openAddShooterModal()" class="inline-flex items-center px-5 py-2.5 rounded-xl bg-bssb-blue hover:bg-bssb-dark text-white font-bold text-sm shadow-sm transition">
+                                + Jetzt ersten Schützen hinzufügen
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Tabelle mit fixierter linker Spalte (Name) und alternierenden Zeilenfarben -->
+                    <div id="registrations-table-wrapper" class="bg-white rounded-xl border border-slate-200 overflow-x-auto shadow-sm">
+                        <table class="w-full text-left text-sm border-collapse">
+                            <thead class="bg-slate-100 border-b border-slate-200 text-xs uppercase tracking-wider text-slate-600">
+                                <tr>
+                                    <th class="py-3 px-3.5 whitespace-nowrap">Nr.</th>
+                                    <th class="py-3 px-3.5 sticky left-0 z-10 bg-slate-100 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.08)] whitespace-nowrap">Name</th>
+                                    <th class="py-3 px-3.5 whitespace-nowrap">Vorname</th>
+                                    <th class="py-3 px-3.5 whitespace-nowrap">Jahrgang</th>
+                                    <th class="py-3 px-3.5 whitespace-nowrap">Klasse (BSSB)</th>
+                                    <th class="py-3 px-3.5 whitespace-nowrap">Disziplin</th>
+                                    <th class="py-3 px-3.5 text-right whitespace-nowrap">Aktion</th>
+                                </tr>
+                            </thead>
+                            <tbody id="registrations-tbody" class="divide-y divide-slate-200 text-slate-800">
+                                <!-- Wird dynamisch per JS befüllt -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Abschluss-Leiste unter der Tabelle -->
+                <div class="pt-4 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <p class="text-xs text-slate-500">
+                        Hinweis: Änderungen werden automatisch für Ihren Verein gespeichert. Sie können bis zum Meldeschluss jederzeit Schützen ergänzen oder entfernen.
+                    </p>
+                    <button onclick="confirmSubmission()" class="inline-flex items-center justify-center px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-sm transition whitespace-nowrap">
+                        <svg class="w-4 h-4 mr-2 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                        </svg>
+                        Meldung abschließen &amp; bestätigen
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL / MENÜ: SCHÜTZEN HINZUFÜGEN (VEREINS-BACKUP & ERSTMELDUNG)      -->
+    <!-- ===================================================================== -->
+    <div id="add-shooter-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-xs p-3 sm:p-6 overflow-y-auto">
+        <div class="bg-white w-full max-w-4xl rounded-2xl shadow-2xl border border-slate-200 overflow-hidden my-auto flex flex-col max-h-[92vh]">
+            <!-- Modal-Header -->
+            <div class="bg-bssb-dark px-5 sm:px-6 py-4 text-white flex items-center justify-between shrink-0">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-blue-300" id="modal-event-subtitle">Veranstaltung</span>
+                    <h3 class="text-lg sm:text-xl font-extrabold">Schützen zur Meldung hinzufügen</h3>
+                </div>
+                <button onclick="closeAddShooterModal()" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition" aria-label="Menü schließen">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Modal-Inhalt (2 Bereiche: Backup-Auswahl + Neue Erstmeldung) -->
+            <div class="p-5 sm:p-6 overflow-y-auto space-y-6">
+
+                <!-- BEREICH 1: BEREITS BEKANNTE SCHÜTZEN AUS DEM VEREINS-BACKUP -->
+                <div class="space-y-3">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div>
+                            <h4 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
+                                <span class="w-6 h-6 rounded-lg bg-bssb-light text-bssb-blue inline-flex items-center justify-center text-xs font-extrabold">1</span>
+                                Bereits gemeldete Schützen (Vereins-Backup)
+                            </h4>
+                            <p class="text-xs text-slate-600 mt-0.5">
+                                Alle Schützen Ihres Vereins, die bereits einmal gemeldet wurden. Mit einem Klick übernehmen Sie den Schützen direkt in diesen Wettbewerb.
+                            </p>
+                        </div>
+                        <div class="w-full sm:w-64">
+                            <input
+                                type="text"
+                                id="backup-search-input"
+                                oninput="renderBackupList()"
+                                placeholder="Nach Name oder Jahrgang suchen..."
+                                class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-bssb-blue"
+                            >
+                        </div>
+                    </div>
+
+                    <!-- Kompakte Backup-Tabelle -->
+                    <div class="border border-slate-200 rounded-xl overflow-x-auto max-h-60 overflow-y-auto">
+                        <table class="w-full text-left text-xs sm:text-sm border-collapse">
+                            <thead class="bg-slate-100 border-b border-slate-200 text-xs uppercase text-slate-600 sticky top-0 z-20">
+                                <tr>
+                                    <th class="py-2.5 px-3 sticky left-0 z-30 bg-slate-100 whitespace-nowrap">Name</th>
+                                    <th class="py-2.5 px-3 whitespace-nowrap">Vorname</th>
+                                    <th class="py-2.5 px-3 whitespace-nowrap">Jahrgang</th>
+                                    <th class="py-2.5 px-3 whitespace-nowrap">Disziplin (anpassbar)</th>
+                                    <th class="py-2.5 px-3 text-right whitespace-nowrap">Auswahl</th>
+                                </tr>
+                            </thead>
+                            <tbody id="backup-list-tbody" class="divide-y divide-slate-200">
+                                <!-- Wird dynamisch per JS befüllt -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Trennlinie -->
+                <div class="relative flex py-1 items-center">
+                    <div class="flex-grow border-t border-slate-200"></div>
+                    <span class="shrink mx-4 text-xs font-bold uppercase tracking-wider text-slate-400">oder neue Erstmeldung</span>
+                    <div class="flex-grow border-t border-slate-200"></div>
+                </div>
+
+                <!-- BEREICH 2: NEUEN SCHÜTZEN ERFASSEN (MIT AUTOMATISCHEM BACKUP) -->
+                <form id="new-shooter-form" onsubmit="handleCreateNewShooter(event)" class="bg-bssb-light/50 border border-blue-200 rounded-2xl p-4 sm:p-5 space-y-4">
+                    <div>
+                        <h4 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
+                            <span class="w-6 h-6 rounded-lg bg-bssb-blue text-white inline-flex items-center justify-center text-xs font-extrabold">2</span>
+                            Neuen Schützen erstmalig erfassen
+                        </h4>
+                        <p class="text-xs text-slate-600 mt-0.5">
+                            Bei jeder Erstmeldung wird automatisch ein Stammdaten-Backup dieses Schützen für zukünftige Veranstaltungen angelegt.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+                        <div>
+                            <label for="new-lastname" class="block text-xs font-bold text-slate-700 mb-1">Name *</label>
+                            <input type="text" id="new-lastname" required placeholder="z. B. Gruber" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-bssb-blue">
+                        </div>
+                        <div>
+                            <label for="new-firstname" class="block text-xs font-bold text-slate-700 mb-1">Vorname *</label>
+                            <input type="text" id="new-firstname" required placeholder="z. B. Maximilian" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-bssb-blue">
+                        </div>
+                        <div>
+                            <label for="new-birthyear" class="block text-xs font-bold text-slate-700 mb-1">Jahrgang *</label>
+                            <input type="number" id="new-birthyear" required min="2005" max="2019" placeholder="z. B. 2011" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-bssb-blue">
+                        </div>
+                        <div>
+                            <label for="new-discipline" class="block text-xs font-bold text-slate-700 mb-1">Disziplin *</label>
+                            <select id="new-discipline" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-bssb-blue">
+                                <option value="Luftgewehr">Luftgewehr</option>
+                                <option value="Luftpistole">Luftpistole</option>
+                                <option value="Lichtgewehr">Lichtgewehr</option>
+                                <option value="Lichtpistole">Lichtpistole</option>
+                                <option value="Luftgewehr-Dreistellung">Luftgewehr-Dreistellung</option>
+                                <option value="Bogen">Bogen</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-end gap-3 pt-1">
+                        <button type="button" onclick="closeAddShooterModal()" class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 font-semibold text-sm transition">
+                            Schließen
+                        </button>
+                        <button type="submit" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-bssb-blue hover:bg-bssb-dark text-white font-extrabold text-sm shadow-sm transition whitespace-nowrap">
+                            + Erfassen, Backup speichern &amp; melden
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer im Stil des BSSB-Baukastens -->
+    <footer class="bg-bssb-dark text-blue-200 text-xs mt-12 border-t border-blue-900">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div>
+                <span class="font-bold text-white">Schützengau Grafenau</span> • Entwurf Erweiterungsmodul „Jugendveranstaltungen“
+            </div>
+            <div class="flex space-x-4">
+                <span>Impressum</span>
+                <span>Datenschutz</span>
+                <span>Kontakt</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Dezente Hinweis-Box (statt alert()) -->
+    <div id="toast-box" class="fixed bottom-5 right-5 max-w-sm bg-slate-900 text-white text-xs sm:text-sm px-4 py-3 rounded-xl shadow-xl border border-slate-700 opacity-0 pointer-events-none transition-opacity duration-300 z-50">
+        <span id="toast-message">Hinweis</span>
+    </div>
+
+    <script>
+        // Beispiel-Vereinsdatenbank für den Schützengau Grafenau (Demo-Zwecke)
+        const DEMO_CLUBS = {
+            "2040101": { name: "Schützengesellschaft Grafenau e.V.", short: "SG Grafenau", password: "demo" },
+            "2040108": { name: "Schützenverein Schönberg e.V.", short: "SV Schönberg", password: "demo" },
+            "2040114": { name: "Feuerschützengesellschaft Spiegelau e.V.", short: "FSG Spiegelau", password: "demo" },
+            "2040122": { name: "Sportschützenverein Innernzell e.V.", short: "SSV Innernzell", password: "demo" }
+        };
+
+        const DISCIPLINES = [
+            "Luftgewehr",
+            "Luftpistole",
+            "Lichtgewehr",
+            "Lichtpistole",
+            "Luftgewehr-Dreistellung",
+            "Bogen"
+        ];
+
+        const STORAGE_KEY = "gau_grafenau_jugend_portal_v1";
+
+        // Ausgangsdaten für realistische Demo-Tests (Vereins-Backup + bereits vorhandene Meldungen)
+        const INITIAL_DATA = {
+            "2040101": {
+                backup: [
+                    { id: "s1", lastName: "Eder", firstName: "Lukas", birthYear: 2010, defaultDiscipline: "Luftgewehr" },
+                    { id: "s2", lastName: "Bauer", firstName: "Anna-Lena", birthYear: 2009, defaultDiscipline: "Luftgewehr" },
+                    { id: "s3", lastName: "Stadler", firstName: "Jonas", birthYear: 2013, defaultDiscipline: "Lichtgewehr" },
+                    { id: "s4", lastName: "Wimmer", firstName: "Sophia", birthYear: 2008, defaultDiscipline: "Luftpistole" },
+                    { id: "s5", lastName: "Krenn", firstName: "Tobias", birthYear: 2011, defaultDiscipline: "Luftgewehr" }
+                ],
+                registrations: {
+                    "Jugendfernwettkämpfe": [
+                        { shooterId: "s1", lastName: "Eder", firstName: "Lukas", birthYear: 2010, discipline: "Luftgewehr" },
+                        { shooterId: "s2", lastName: "Bauer", firstName: "Anna-Lena", birthYear: 2009, discipline: "Luftgewehr" }
+                    ],
+                    "Jugendpokal": [
+                        { shooterId: "s1", lastName: "Eder", firstName: "Lukas", birthYear: 2010, discipline: "Luftgewehr" }
+                    ],
+                    "Nikolausschießen": []
+                }
+            },
+            "2040108": {
+                backup: [
+                    { id: "s10", lastName: "Schuster", firstName: "Felix", birthYear: 2012, defaultDiscipline: "Lichtgewehr" },
+                    { id: "s11", lastName: "Huber", firstName: "Lena", birthYear: 2010, defaultDiscipline: "Luftgewehr" },
+                    { id: "s12", lastName: "Pfeffer", firstName: "Simon", birthYear: 2009, defaultDiscipline: "Luftpistole" }
+                ],
+                registrations: {
+                    "Jugendfernwettkämpfe": [
+                        { shooterId: "s11", lastName: "Huber", firstName: "Lena", birthYear: 2010, discipline: "Luftgewehr" }
+                    ],
+                    "Jugendpokal": [],
+                    "Nikolausschießen": [
+                        { shooterId: "s10", lastName: "Schuster", firstName: "Felix", birthYear: 2012, discipline: "Lichtgewehr" },
+                        { shooterId: "s11", lastName: "Huber", firstName: "Lena", birthYear: 2010, discipline: "Luftgewehr" }
+                    ]
+                }
+            }
+        };
+
+        let portalData = loadPortalData();
+        let currentClub = null;
+        let currentEventName = null;
+        let toastTimeout = null;
+
+        /**
+         * Lädt den aktuellen Stand aus localStorage oder initialisiert ihn
+         */
+        function loadPortalData() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    return JSON.parse(raw);
+                }
+            } catch (e) {
+                console.warn("Storage nicht verfügbar, nutze Sitzungsdaten.");
+            }
+            return JSON.parse(JSON.stringify(INITIAL_DATA));
+        }
+
+        /**
+         * Speichert Änderungen persistent im Browser
+         */
+        function savePortalData() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(portalData));
+            } catch (e) {
+                console.warn("Konnte Daten nicht im localStorage sichern.");
+            }
+        }
+
+        /**
+         * Stellt sicher, dass für jeden Verein eine gültige Datenstruktur existiert
+         */
+        function ensureClubData(clubNumber) {
+            if (!portalData[clubNumber]) {
+                portalData[clubNumber] = {
+                    backup: [],
+                    registrations: {
+                        "Jugendfernwettkämpfe": [],
+                        "Jugendpokal": [],
+                        "Nikolausschießen": []
+                    }
+                };
+            }
+            return portalData[clubNumber];
+        }
+
+        /**
+         * Berechnet die BSSB-Altersklasse anhand des Jahrgangs (Sportjahr 2026/2027)
+         */
+        function getBssbAgeClass(birthYear) {
+            const age = 2026 - Number(birthYear);
+            if (age <= 12) return "Schüler II / Licht";
+            if (age <= 14) return "Schüler I";
+            if (age <= 16) return "Jugend";
+            if (age <= 18) return "Junioren II";
+            if (age <= 20) return "Junioren I";
+            return "Erwachsene";
+        }
+
+        /**
+         * Aktualisiert die Zähler auf den drei Veranstaltungs-Kacheln der Vereinsübersicht
+         */
+        function updateDashboardCounters() {
+            if (!currentClub) return;
+            const clubStore = ensureClubData(currentClub.number);
+
+            const jfwkCount = (clubStore.registrations["Jugendfernwettkämpfe"] || []).length;
+            const pokalCount = (clubStore.registrations["Jugendpokal"] || []).length;
+            const nikolausCount = (clubStore.registrations["Nikolausschießen"] || []).length;
+
+            document.getElementById("badge-count-jfwk").textContent = jfwkCount + " gemeldet";
+            document.getElementById("badge-count-pokal").textContent = pokalCount + " gemeldet";
+            document.getElementById("badge-count-nikolaus").textContent = nikolausCount + " gemeldet";
+            document.getElementById("club-backup-count").textContent = clubStore.backup.length + " Schützen";
+        }
+
+        /**
+         * Setzt die Demo-Daten auf den Ausgangszustand zurück
+         */
+        function resetDemoData() {
+            portalData = JSON.parse(JSON.stringify(INITIAL_DATA));
+            savePortalData();
+            updateDashboardCounters();
+            showToast("Demo-Daten und Vereins-Backup wurden auf den Ausgangszustand zurückgesetzt.");
+        }
+
+        /**
+         * Wechselt zwischen den 4 Ansichten des Klickpfads
+         */
+        function navigateTo(viewId) {
+            const views = ['jugend-start', 'login', 'club-dashboard', 'event-detail'];
+            views.forEach(id => {
+                const el = document.getElementById('view-' + id);
+                if (el) {
+                    el.classList.toggle('hidden', id !== viewId);
+                }
+            });
+
+            // Breadcrumb & Schrittanzeige aktualisieren
+            const extraCrumb = document.getElementById('breadcrumb-extra');
+            const stepIndicator = document.getElementById('step-indicator');
+
+            if (viewId === 'jugend-start') {
+                extraCrumb.classList.add('hidden');
+                stepIndicator.textContent = 'Schritt 1 von 4 – Jugend-Übersicht';
+            } else if (viewId === 'login') {
+                extraCrumb.classList.remove('hidden');
+                extraCrumb.innerHTML = '<span>/</span> <span class="font-semibold text-slate-800">Anmeldung Jugendveranstaltungen</span>';
+                stepIndicator.textContent = 'Schritt 2 von 4 – Vereins-Login';
+            } else if (viewId === 'club-dashboard') {
+                extraCrumb.classList.remove('hidden');
+                extraCrumb.innerHTML = '<span>/</span> <span class="font-semibold text-slate-800">Vereinsbereich</span>';
+                stepIndicator.textContent = 'Schritt 3 von 4 – Veranstaltungsauswahl';
+                updateDashboardCounters();
+            } else if (viewId === 'event-detail') {
+                stepIndicator.textContent = 'Schritt 4 von 4 – Veranstaltungsmeldung';
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /**
+         * Füllt die Demo-Zugangsdaten per Klick in das Login-Formular ein
+         */
+        function fillDemoCredentials(clubNumber, password) {
+            document.getElementById('vereinsnummer').value = clubNumber;
+            document.getElementById('passwort').value = password;
+            document.getElementById('login-error').classList.add('hidden');
+            showToast('Demo-Zugangsdaten für Vereinsnummer ' + clubNumber + ' eingefügt.');
+        }
+
+        /**
+         * Schaltet Passwort-Sichtbarkeit um
+         */
+        function togglePasswordVisibility() {
+            const pwInput = document.getElementById('passwort');
+            pwInput.type = pwInput.type === 'password' ? 'text' : 'password';
+        }
+
+        /**
+         * Verarbeitet den Login mit Vereinsnummer und Passwort
+         */
+        function handleLogin(event) {
+            event.preventDefault();
+            const clubNumber = document.getElementById('vereinsnummer').value.trim();
+            const password = document.getElementById('passwort').value.trim();
+            const errorBox = document.getElementById('login-error');
+
+            // Prüfung gegen Demo-Vereine (oder beliebige 7-stellige Nummer mit Passwort "demo" für maximale Testfreiheit)
+            let matchedClub = DEMO_CLUBS[clubNumber];
+            if (!matchedClub && /^\d{6,8}$/.test(clubNumber) && password === 'demo') {
+                matchedClub = {
+                    name: 'Schützenverein Musterort e.V. (Nr. ' + clubNumber + ')',
+                    short: 'Verein ' + clubNumber,
+                    password: 'demo'
+                };
+            }
+
+            if (matchedClub && matchedClub.password === password) {
+                errorBox.classList.add('hidden');
+                currentClub = { number: clubNumber, ...matchedClub };
+                ensureClubData(clubNumber);
+
+                // Vereinsübersicht mit dem Vereinsnamen als Überschrift befüllen
+                document.getElementById('club-name-heading').textContent = currentClub.name;
+                document.getElementById('club-number-display').textContent = currentClub.number;
+
+                // Header-Badge aktualisieren
+                const badge = document.getElementById('header-user-badge');
+                badge.classList.remove('hidden');
+                badge.classList.add('flex');
+                document.getElementById('header-club-short').textContent = currentClub.short;
+
+                navigateTo('club-dashboard');
+            } else {
+                errorBox.classList.remove('hidden');
+            }
+        }
+
+        /**
+         * Öffnet das Meldeformular für eine der drei Jugendveranstaltungen
+         */
+        function openEventDetail(eventName) {
+            if (!currentClub) {
+                navigateTo('login');
+                return;
+            }
+            currentEventName = eventName;
+            document.getElementById('detail-club-label').textContent = currentClub.name + ' (Vereins-Nr. ' + currentClub.number + ')';
+            document.getElementById('detail-event-title').textContent = eventName + ' – Teilnehmermeldung';
+
+            const extraCrumb = document.getElementById('breadcrumb-extra');
+            extraCrumb.innerHTML = '<span>/</span> <button onclick="navigateTo(\'club-dashboard\')" class="text-bssb-blue hover:underline font-semibold">Vereinsbereich</button> <span>/</span> <span class="font-semibold text-slate-800">' + eventName + '</span>';
+
+            renderRegistrationsTable();
+            navigateTo('event-detail');
+        }
+
+        /**
+         * Rendert die Tabelle aller für diesen Wettbewerb gemeldeten Schützen
+         */
+        function renderRegistrationsTable() {
+            if (!currentClub || !currentEventName) return;
+            const clubStore = ensureClubData(currentClub.number);
+            const list = clubStore.registrations[currentEventName] || [];
+
+            const badge = document.getElementById('detail-registered-badge');
+            badge.textContent = list.length + (list.length === 1 ? ' Schütze gemeldet' : ' Schützen gemeldet');
+
+            const emptyBox = document.getElementById('empty-registrations-box');
+            const tableWrapper = document.getElementById('registrations-table-wrapper');
+            const tbody = document.getElementById('registrations-tbody');
+
+            if (list.length === 0) {
+                emptyBox.classList.remove('hidden');
+                tableWrapper.classList.add('hidden');
+                tbody.innerHTML = '';
+                return;
+            }
+
+            emptyBox.classList.add('hidden');
+            tableWrapper.classList.remove('hidden');
+
+            tbody.innerHTML = list.map((entry, index) => {
+                const rowBg = index % 2 === 0 ? 'bg-white' : 'bg-slate-50';
+                const ageClass = getBssbAgeClass(entry.birthYear);
+                return `
+                    <tr class="${rowBg} hover:bg-blue-50/60 transition">
+                        <td class="py-2.5 px-3.5 font-semibold text-slate-500 whitespace-nowrap">${index + 1}</td>
+                        <td class="py-2.5 px-3.5 font-bold text-slate-900 sticky left-0 z-10 ${rowBg} shadow-[2px_0_5px_-2px_rgba(0,0,0,0.08)] whitespace-nowrap">${escapeHtml(entry.lastName)}</td>
+                        <td class="py-2.5 px-3.5 font-medium text-slate-800 whitespace-nowrap">${escapeHtml(entry.firstName)}</td>
+                        <td class="py-2.5 px-3.5 font-mono text-xs text-slate-700 whitespace-nowrap">${entry.birthYear}</td>
+                        <td class="py-2.5 px-3.5 whitespace-nowrap">
+                            <span class="px-2 py-0.5 rounded-md text-xs font-semibold bg-slate-200/80 text-slate-700">${ageClass}</span>
+                        </td>
+                        <td class="py-2.5 px-3.5 whitespace-nowrap">
+                            <span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-bssb-light text-bssb-blue">${escapeHtml(entry.discipline)}</span>
+                        </td>
+                        <td class="py-2.5 px-3.5 text-right whitespace-nowrap">
+                            <button onclick="removeRegistration(${index})" class="px-2.5 py-1 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 font-semibold text-xs border border-red-200 transition">
+                                Entfernen
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        /**
+         * Entfernt einen Schützen aus der aktuellen Veranstaltungsmeldung (Backup bleibt erhalten!)
+         */
+        function removeRegistration(index) {
+            if (!currentClub || !currentEventName) return;
+            const clubStore = ensureClubData(currentClub.number);
+            const removed = clubStore.registrations[currentEventName].splice(index, 1)[0];
+            savePortalData();
+            renderRegistrationsTable();
+            updateDashboardCounters();
+            if (removed) {
+                showToast(removed.firstName + ' ' + removed.lastName + ' wurde aus dieser Meldung entfernt (im Vereins-Backup weiterhin gespeichert).');
+            }
+        }
+
+        /**
+         * Öffnet das Auswahl- und Erfassungsmenü ("Neuen Schützen hinzufügen")
+         */
+        function openAddShooterModal() {
+            if (!currentClub || !currentEventName) return;
+            document.getElementById('modal-event-subtitle').textContent = currentEventName + ' • ' + currentClub.short;
+            document.getElementById('backup-search-input').value = '';
+            document.getElementById('new-shooter-form').reset();
+            renderBackupList();
+
+            const modal = document.getElementById('add-shooter-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        /**
+         * Schließt das Auswahl- und Erfassungsmenü
+         */
+        function closeAddShooterModal() {
+            const modal = document.getElementById('add-shooter-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        /**
+         * Rendert alle jemals gemeldeten Schützen dieses Vereins aus dem Backup im Modal
+         */
+        function renderBackupList() {
+            if (!currentClub || !currentEventName) return;
+            const clubStore = ensureClubData(currentClub.number);
+            const currentRegs = clubStore.registrations[currentEventName] || [];
+            const query = document.getElementById('backup-search-input').value.trim().toLowerCase();
+            const tbody = document.getElementById('backup-list-tbody');
+
+            const filtered = clubStore.backup.filter(s => {
+                if (!query) return true;
+                return (
+                    s.lastName.toLowerCase().includes(query) ||
+                    s.firstName.toLowerCase().includes(query) ||
+                    String(s.birthYear).includes(query) ||
+                    s.defaultDiscipline.toLowerCase().includes(query)
+                );
+            });
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="5" class="py-5 px-4 text-center text-xs text-slate-500">
+                            ${clubStore.backup.length === 0
+                                ? 'Noch keine Schützen im Vereins-Backup vorhanden. Erfassen Sie unten Ihren ersten Schützen – er wird dann automatisch hier gesichert.'
+                                : 'Keine Schützen passend zum Suchbegriff gefunden.'}
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = filtered.map((shooter, idx) => {
+                const rowBg = idx % 2 === 0 ? 'bg-white' : 'bg-slate-50';
+                const alreadyAdded = currentRegs.some(r => r.shooterId === shooter.id);
+                const selectId = 'backup-disc-' + shooter.id;
+
+                const disciplineOptions = DISCIPLINES.map(d =>
+                    `<option value="${d}" ${d === shooter.defaultDiscipline ? 'selected' : ''}>${d}</option>`
+                ).join('');
+
+                return `
+                    <tr class="${rowBg} hover:bg-blue-50/50 transition">
+                        <td class="py-2 px-3 font-bold text-slate-900 sticky left-0 z-10 ${rowBg} whitespace-nowrap">${escapeHtml(shooter.lastName)}</td>
+                        <td class="py-2 px-3 text-slate-800 whitespace-nowrap">${escapeHtml(shooter.firstName)}</td>
+                        <td class="py-2 px-3 font-mono text-xs text-slate-600 whitespace-nowrap">${shooter.birthYear}</td>
+                        <td class="py-2 px-3 whitespace-nowrap">
+                            <select id="${selectId}" ${alreadyAdded ? 'disabled' : ''} class="px-2 py-1 rounded-lg border border-slate-300 bg-white text-xs font-medium text-slate-800 disabled:bg-slate-100 disabled:text-slate-400">
+                                ${disciplineOptions}
+                            </select>
+                        </td>
+                        <td class="py-2 px-3 text-right whitespace-nowrap">
+                            ${alreadyAdded
+                                ? '<span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">Bereits gemeldet</span>'
+                                : `<button type="button" onclick="addFromBackup('${shooter.id}')" class="px-3 py-1.5 rounded-lg bg-bssb-blue hover:bg-bssb-dark text-white font-bold text-xs shadow-xs transition">+ Übernehmen</button>`
+                            }
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        /**
+         * Übernimmt einen bereits im Backup vorhandenen Schützen in die aktuelle Veranstaltungsmeldung
+         */
+        function addFromBackup(shooterId) {
+            if (!currentClub || !currentEventName) return;
+            const clubStore = ensureClubData(currentClub.number);
+            const shooter = clubStore.backup.find(s => s.id === shooterId);
+            if (!shooter) return;
+
+            const selectEl = document.getElementById('backup-disc-' + shooterId);
+            const chosenDiscipline = selectEl ? selectEl.value : shooter.defaultDiscipline;
+
+            // Standard-Disziplin im Backup aktualisieren, falls geändert
+            shooter.defaultDiscipline = chosenDiscipline;
+
+            clubStore.registrations[currentEventName].push({
+                shooterId: shooter.id,
+                lastName: shooter.lastName,
+                firstName: shooter.firstName,
+                birthYear: shooter.birthYear,
+                discipline: chosenDiscipline
+            });
+
+            savePortalData();
+            renderRegistrationsTable();
+            renderBackupList();
+            updateDashboardCounters();
+            showToast(shooter.firstName + ' ' + shooter.lastName + ' (' + chosenDiscipline + ') wurde zur Meldung hinzugefügt.');
+        }
+
+        /**
+         * Erfasst einen neuen Schützen (Erstmeldung), legt automatisch ein Backup an und meldet ihn an
+         */
+        function handleCreateNewShooter(event) {
+            event.preventDefault();
+            if (!currentClub || !currentEventName) return;
+
+            const lastName = document.getElementById('new-lastname').value.trim();
+            const firstName = document.getElementById('new-firstname').value.trim();
+            const birthYear = Number(document.getElementById('new-birthyear').value);
+            const discipline = document.getElementById('new-discipline').value;
+
+            if (!lastName || !firstName || !birthYear) return;
+
+            const clubStore = ensureClubData(currentClub.number);
+
+            // Prüfen, ob Schütze mit identischem Namen & Jahrgang bereits im Backup existiert
+            let shooter = clubStore.backup.find(
+                s => s.lastName.toLowerCase() === lastName.toLowerCase() &&
+                     s.firstName.toLowerCase() === firstName.toLowerCase() &&
+                     Number(s.birthYear) === birthYear
+            );
+
+            if (!shooter) {
+                shooter = {
+                    id: 's_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+                    lastName: lastName,
+                    firstName: firstName,
+                    birthYear: birthYear,
+                    defaultDiscipline: discipline
+                };
+                // Automatisches Stammdaten-Backup bei Erstmeldung
+                clubStore.backup.unshift(shooter);
+            } else {
+                shooter.defaultDiscipline = discipline;
+            }
+
+            // Prüfen, ob bereits in dieser Veranstaltung gemeldet
+            const alreadyRegistered = clubStore.registrations[currentEventName].some(r => r.shooterId === shooter.id);
+            if (!alreadyRegistered) {
+                clubStore.registrations[currentEventName].push({
+                    shooterId: shooter.id,
+                    lastName: shooter.lastName,
+                    firstName: shooter.firstName,
+                    birthYear: shooter.birthYear,
+                    discipline: discipline
+                });
+            }
+
+            savePortalData();
+            renderRegistrationsTable();
+            updateDashboardCounters();
+            closeAddShooterModal();
+            showToast('Erstmeldung gespeichert: ' + firstName + ' ' + lastName + ' wurde gemeldet und im Vereins-Backup hinterlegt.');
+        }
+
+        /**
+         * Bestätigt die aktuelle Meldung mit Rückmeldung
+         */
+        function confirmSubmission() {
+            if (!currentClub || !currentEventName) return;
+            const clubStore = ensureClubData(currentClub.number);
+            const count = (clubStore.registrations[currentEventName] || []).length;
+            if (count === 0) {
+                showToast('Bitte fügen Sie zuerst mindestens einen Schützen zur Meldung hinzu.');
+                return;
+            }
+            showToast('Meldung für „' + currentEventName + '“ (' + count + ' Schützen) für ' + currentClub.short + ' erfolgreich gespeichert!');
+        }
+
+        /**
+         * Schützt vor HTML-Sonderzeichen in Nutzereingaben
+         */
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        /**
+         * Meldet den Verein wieder ab
+         */
+        function handleLogout() {
+            currentClub = null;
+            currentEventName = null;
+            document.getElementById('login-form').reset();
+            const badge = document.getElementById('header-user-badge');
+            badge.classList.add('hidden');
+            badge.classList.remove('flex');
+            showToast('Sie wurden erfolgreich abgemeldet.');
+            navigateTo('jugend-start');
+        }
+
+        /**
+         * Zeigt einen kurzen Hinweis unten rechts an
+         */
+        function showToast(message) {
+            const box = document.getElementById('toast-box');
+            const msg = document.getElementById('toast-message');
+            msg.textContent = message;
+            box.classList.remove('opacity-0');
+            box.classList.add('opacity-100');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                box.classList.remove('opacity-100');
+                box.classList.add('opacity-0');
+            }, 3200);
+        }
+    </script>
+</body>
+</html>
