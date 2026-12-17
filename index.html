@@ -32,19 +32,6 @@
 </head>
 <body class="bg-slate-100 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
 
-    <!-- Obere BSSB / Gau-Leiste -->
-    <div class="bg-bssb-dark text-white text-xs py-2 px-4 border-b border-blue-900">
-        <div class="max-w-6xl mx-auto flex flex-wrap justify-between items-center gap-2">
-            <div class="flex items-center space-x-2">
-                <span class="inline-block w-2 h-2 rounded-full bg-emerald-400"></span>
-                <span class="font-medium tracking-wide uppercase text-blue-200">Bayerischer Sportschützenbund e.V. • Bezirk Niederbayern</span>
-            </div>
-            <div class="flex items-center space-x-4 text-blue-200">
-                <span class="bg-blue-900/80 px-2.5 py-0.5 rounded-full text-amber-300 font-semibold">Interaktiver Prototyp / Erweiterungsmodul</span>
-            </div>
-        </div>
-    </div>
-
     <!-- Header / Hauptnavigation im Stil des BSSB-Baukastens -->
     <header class="bg-white shadow-sm sticky top-0 z-30 border-b border-slate-200">
         <div class="max-w-6xl mx-auto px-4 sm:px-6">
@@ -93,12 +80,14 @@
         <div class="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
             <div class="flex items-center space-x-1.5" id="breadcrumb-container">
                 <span class="font-medium text-slate-500">Schützengau Grafenau</span>
-                <span>/</span>
-                <button onclick="navigateTo('jugend-start')" class="font-semibold text-bssb-blue hover:underline">Jugend</button>
-                <span id="breadcrumb-extra" class="hidden"></span>
+                <span id="breadcrumb-extra" class="hidden flex items-center space-x-1.5"></span>
             </div>
-            <div class="text-slate-500">
-                Klickpfad-Demo: <span class="font-semibold text-slate-700" id="step-indicator">Schritt 1 von 4 – Jugend-Übersicht</span>
+            <div class="text-slate-500 flex items-center gap-3">
+                <span id="cloud-sync-indicator" class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                    Cloud-Sync bereit
+                </span>
+                <span>Portal-Status: <span class="font-semibold text-slate-700" id="step-indicator">Jugend-Übersicht</span></span>
             </div>
         </div>
     </div>
@@ -149,7 +138,7 @@
                         <span class="text-xs font-semibold text-bssb-blue bg-bssb-light px-2.5 py-1 rounded-lg">BSSB News-Stream</span>
                     </div>
 
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="grid grid-cols-1 gap-4">
                         <article class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 flex flex-col justify-between">
                             <div>
                                 <span class="text-xs font-semibold text-bssb-blue uppercase">Wettkampfbetrieb</span>
@@ -161,20 +150,6 @@
                             <div class="mt-4 pt-3 border-t border-slate-100 flex justify-between items-center text-xs text-slate-500">
                                 <span>Gaujugendleitung</span>
                                 <button onclick="navigateTo('login')" class="font-bold text-bssb-blue hover:underline">Zur Anmeldung &rarr;</button>
-                            </div>
-                        </article>
-
-                        <article class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 flex flex-col justify-between">
-                            <div>
-                                <span class="text-xs font-semibold text-emerald-700 uppercase">Veranstaltung</span>
-                                <h4 class="font-bold text-slate-900 mt-1 mb-2">Vorbereitung auf das traditionelle Nikolausschießen</h4>
-                                <p class="text-sm text-slate-600 leading-relaxed">
-                                    Auch in diesem Jahr lädt die Gaujugend alle Schülerinnen, Schüler und Jugendlichen zum beliebten Nikolausschießen ein.
-                                </p>
-                            </div>
-                            <div class="mt-4 pt-3 border-t border-slate-100 flex justify-between items-center text-xs text-slate-500">
-                                <span>Terminhinweis</span>
-                                <button onclick="navigateTo('login')" class="font-bold text-bssb-blue hover:underline">Vereinszugang &rarr;</button>
                             </div>
                         </article>
                     </div>
@@ -197,8 +172,8 @@
                         <h3 class="text-base font-bold text-slate-900">Gaujugendleitung</h3>
                         <p class="text-xs text-slate-500">Ansprechpartner für Rückfragen zur Anmeldung:</p>
                         <div class="pt-1 text-sm">
-                            <p class="font-semibold text-slate-800">1. Gaujugendleiter/in</p>
-                            <p class="text-slate-600 text-xs">jugend@schuetzengau-grafenau.de</p>
+                            <p class="font-semibold text-slate-800">1. Gaujugendleiter Markus Tauscher</p>
+                            <p class="text-slate-600 text-xs">GJL-Grafenau@outlook.de</p>
                         </div>
                     </div>
                 </aside>
@@ -224,7 +199,7 @@
                 <form id="login-form" onsubmit="handleLogin(event)" class="p-6 sm:p-8 space-y-5">
                     <!-- Fehlermeldung (falls falsch eingegeben) -->
                     <div id="login-error" class="hidden bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-xl text-sm font-medium">
-                        Unbekannte Vereinsnummer oder falsches Passwort. Bitte prüfen Sie Ihre Eingabe oder nutzen Sie die Demo-Daten unten.
+                        Unbekannte Vereinsnummer oder falsches Passwort. Bitte prüfen Sie Ihre Eingabe.
                     </div>
 
                     <div>
@@ -236,7 +211,7 @@
                             id="vereinsnummer"
                             name="vereinsnummer"
                             inputmode="numeric"
-                            placeholder="z. B. 2040101"
+                            placeholder="z. B. 304000"
                             required
                             class="w-full px-4 py-3 rounded-xl border border-slate-300 text-slate-900 font-medium focus:outline-none focus:ring-2 focus:ring-bssb-blue focus:border-bssb-blue transition"
                         >
@@ -271,31 +246,114 @@
                     </div>
                 </form>
 
-                <!-- Demo-Hilfsbox für schnelles Testen verschiedener Vereine -->
-                <div class="bg-slate-50 border-t border-slate-200 px-6 py-4 space-y-2.5">
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Demo-Testzugänge (1-Klick-Auswahl)</span>
-                        <span class="text-xs text-slate-500">Passwort: <code class="bg-slate-200 px-1.5 py-0.5 rounded font-mono text-slate-800">demo</code></span>
-                    </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                        <button type="button" onclick="fillDemoCredentials('2040101', 'demo')" class="text-left p-2.5 rounded-xl bg-white hover:bg-bssb-light border border-slate-200 hover:border-bssb-blue transition text-xs">
-                            <span class="font-bold text-bssb-dark block">2040101</span>
-                            <span class="text-slate-600">SG Grafenau e.V.</span>
-                        </button>
-                        <button type="button" onclick="fillDemoCredentials('2040108', 'demo')" class="text-left p-2.5 rounded-xl bg-white hover:bg-bssb-light border border-slate-200 hover:border-bssb-blue transition text-xs">
-                            <span class="font-bold text-bssb-dark block">2040108</span>
-                            <span class="text-slate-600">SV Schönberg e.V.</span>
-                        </button>
-                        <button type="button" onclick="fillDemoCredentials('2040114', 'demo')" class="text-left p-2.5 rounded-xl bg-white hover:bg-bssb-light border border-slate-200 hover:border-bssb-blue transition text-xs">
-                            <span class="font-bold text-bssb-dark block">2040114</span>
-                            <span class="text-slate-600">FSG Spiegelau e.V.</span>
-                        </button>
-                        <button type="button" onclick="fillDemoCredentials('2040122', 'demo')" class="text-left p-2.5 rounded-xl bg-white hover:bg-bssb-light border border-slate-200 hover:border-bssb-blue transition text-xs">
-                            <span class="font-bold text-bssb-dark block">2040122</span>
-                            <span class="text-slate-600">SSV Innernzell e.V.</span>
-                        </button>
-                    </div>
+                <!-- Dezenter Hinweis für Vereine ohne Zugangsdaten -->
+                <div class="bg-slate-50 border-t border-slate-200 px-6 py-4 text-xs text-slate-600 leading-relaxed">
+                    <strong>Zugangsdaten vergessen?</strong> Bitte wenden Sie sich an die Gaujugendleitung (1. Gaujugendleiter Markus Tauscher) unter <span class="font-semibold text-bssb-blue">GJL-Grafenau@outlook.de</span>.
                 </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- ANSICHT 5: ADMIN-BEREICH (VEREINE VERWALTEN)              -->
+        <!-- ========================================================= -->
+        <section id="view-admin-dashboard" class="hidden space-y-6">
+            <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="space-y-1">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-bold bg-amber-100 text-amber-800 border border-amber-200">
+                        Administrator-Zugang
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight pt-1">
+                        Vereine verwalten
+                    </h2>
+                    <p class="text-sm text-slate-600">
+                        Übersicht aller im Portal hinterlegten Vereine des Schützengaus Grafenau.
+                    </p>
+                </div>
+                <div class="shrink-0">
+                    <button onclick="handleLogout()" class="inline-flex items-center justify-center px-4 py-2.5 rounded-xl border border-slate-300 bg-slate-50 hover:bg-red-50 hover:border-red-200 hover:text-red-700 text-slate-700 font-semibold text-sm transition">
+                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                        </svg>
+                        Abmelden
+                    </button>
+                </div>
+            </div>
+
+            <!-- Veranstaltungs-Freigabe (Meldungen öffnen oder schließen) -->
+            <div class="bg-white rounded-2xl p-5 sm:p-8 shadow-sm border border-slate-200 space-y-4">
+                <div>
+                    <h3 class="text-base font-bold text-slate-900">Freigabe für Meldungen (Veranstaltungen)</h3>
+                    <p class="text-xs text-slate-600 mt-0.5">Steuern Sie hier, ob Vereine aktuell Meldungen für die jeweilige Veranstaltung abgeben können.</p>
+                </div>
+                <div id="admin-event-toggles" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <!-- Wird dynamisch per JS befüllt -->
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-5 sm:p-8 shadow-sm border border-slate-200 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <h3 class="text-base font-bold text-slate-900">Alle Vereine im Überblick</h3>
+                        <p class="text-xs text-slate-500 mt-0.5">Klicken Sie auf einen Verein, um Schützen, Teilnehmer oder das Passwort zu verwalten.</p>
+                    </div>
+                    <span id="admin-clubs-count" class="px-2.5 py-1 rounded-full text-xs font-bold bg-bssb-light text-bssb-blue">0 Vereine</span>
+                </div>
+
+                <div class="bg-white rounded-xl border border-slate-200 overflow-x-auto shadow-sm">
+                    <table class="w-full text-left text-sm border-collapse">
+                        <thead class="bg-slate-100 border-b border-slate-200 text-xs uppercase tracking-wider text-slate-600">
+                            <tr>
+                                <th class="py-3 px-4 whitespace-nowrap w-20">Nr.</th>
+                                <th class="py-3 px-4 whitespace-nowrap">Vereinsname</th>
+                                <th class="py-3 px-4 whitespace-nowrap">Vereinsnummer</th>
+                                <th class="py-3 px-4 text-right whitespace-nowrap">Verwaltung</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-clubs-tbody" class="divide-y divide-slate-200 text-slate-800">
+                            <!-- Wird dynamisch per JS befüllt -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- ANSICHT 5b: ADMIN – VEREINS-DETAILANSICHT                 -->
+        <!-- ========================================================= -->
+        <section id="view-admin-club-detail" class="hidden space-y-6">
+            <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="space-y-1">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-bold bg-amber-100 text-amber-800 border border-amber-200">
+                        Vereinsverwaltung • Nr. <span id="admin-detail-club-number" class="ml-1 font-mono"></span>
+                    </span>
+                    <h2 id="admin-detail-club-name" class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight pt-1">
+                        Vereinsname
+                    </h2>
+                </div>
+                <button onclick="navigateTo('admin-dashboard')" class="inline-flex items-center justify-center px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm transition whitespace-nowrap">
+                    &larr; Zurück zur Vereinsliste
+                </button>
+            </div>
+
+            <!-- Drei Untermenüs: Schützen anzeigen, Teilnehmer anzeigen, Passwort zurücksetzen -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <button onclick="switchAdminClubTab('shooters')" id="admin-tab-shooters" class="p-4 rounded-2xl border-2 text-left transition bg-bssb-blue text-white border-bssb-blue shadow-sm">
+                    <span class="block text-sm font-extrabold">Schützen anzeigen</span>
+                    <span class="block text-xs opacity-85 mt-0.5">Alle im Vereins-Backup gespeicherten Schützen</span>
+                </button>
+                <button onclick="switchAdminClubTab('participants')" id="admin-tab-participants" class="p-4 rounded-2xl border-2 text-left transition bg-white text-slate-800 border-slate-200 hover:border-bssb-blue">
+                    <span class="block text-sm font-extrabold">Teilnehmer anzeigen</span>
+                    <span class="block text-xs text-slate-500 mt-0.5">Aktuelle Meldungen nach Veranstaltungen</span>
+                </button>
+                <button onclick="switchAdminClubTab('password')" id="admin-tab-password" class="p-4 rounded-2xl border-2 text-left transition bg-white text-slate-800 border-slate-200 hover:border-bssb-blue">
+                    <span class="block text-sm font-extrabold">Passwort zurücksetzen</span>
+                    <span class="block text-xs text-slate-500 mt-0.5">Passwort auf die Vereinsnummer zurücksetzen</span>
+                </button>
+            </div>
+
+            <!-- Inhalt des gewählten Untermenüs -->
+            <div id="admin-club-tab-content" class="bg-white rounded-2xl p-5 sm:p-8 shadow-sm border border-slate-200">
+                <!-- Wird dynamisch per JS befüllt -->
             </div>
         </section>
 
@@ -426,7 +484,30 @@
                 </button>
             </div>
 
-            <!-- Info-Leiste Vereins-Backup & Demo-Reset -->
+            <!-- Fenster: Passwort ändern -->
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200 space-y-4">
+                <div>
+                    <h3 class="text-base font-bold text-slate-900">Passwort ändern</h3>
+                    <p class="text-xs text-slate-600 mt-0.5">Hier können Sie ein eigenes Passwort für Ihren Vereinszugang festlegen.</p>
+                </div>
+                <form id="change-password-form" onsubmit="handleChangePassword(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
+                    <div>
+                        <label for="old-password" class="block text-xs font-bold text-slate-700 mb-1">Aktuelles Passwort</label>
+                        <input type="password" id="old-password" required placeholder="Aktuelles Passwort" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-bssb-blue">
+                    </div>
+                    <div>
+                        <label for="new-password" class="block text-xs font-bold text-slate-700 mb-1">Neues Passwort</label>
+                        <input type="password" id="new-password" required minlength="4" placeholder="Mind. 4 Zeichen" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-bssb-blue">
+                    </div>
+                    <div>
+                        <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-bssb-blue hover:bg-bssb-dark text-white font-bold text-sm transition shadow-sm">
+                            Passwort speichern
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Info-Leiste Vereins-Backup & Datensicherung -->
             <div class="bg-slate-200/70 rounded-2xl p-4 sm:px-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border border-slate-300/80 text-xs text-slate-600">
                 <div class="flex items-center gap-2.5">
                     <span class="w-2.5 h-2.5 rounded-full bg-bssb-blue shrink-0"></span>
@@ -434,8 +515,8 @@
                         <strong>Vereins-Stammdaten-Backup aktiv:</strong> Aktuell sind <strong id="club-backup-count" class="text-slate-900">0 Schützen</strong> im Backup dieses Vereins gespeichert und für alle Wettbewerbe abrufbar.
                     </span>
                 </div>
-                <button onclick="resetDemoData()" class="px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 font-semibold whitespace-nowrap transition">
-                    Demo-Daten zurücksetzen
+                <button onclick="exportClubBackupCsv()" class="px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 font-semibold whitespace-nowrap transition">
+                    Stammdaten exportieren (CSV)
                 </button>
             </div>
         </section>
@@ -531,12 +612,20 @@
                     <p class="text-xs text-slate-500">
                         Hinweis: Änderungen werden automatisch für Ihren Verein gespeichert. Sie können bis zum Meldeschluss jederzeit Schützen ergänzen oder entfernen.
                     </p>
-                    <button onclick="confirmSubmission()" class="inline-flex items-center justify-center px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-sm transition whitespace-nowrap">
-                        <svg class="w-4 h-4 mr-2 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-                        </svg>
-                        Meldung abschließen &amp; bestätigen
-                    </button>
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <button onclick="exportEventCsv()" class="inline-flex items-center justify-center px-4 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 font-bold text-sm transition whitespace-nowrap">
+                            CSV / Excel exportieren
+                        </button>
+                        <button onclick="window.print()" class="inline-flex items-center justify-center px-4 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 font-bold text-sm transition whitespace-nowrap">
+                            Liste drucken
+                        </button>
+                        <button onclick="confirmSubmission()" class="inline-flex items-center justify-center px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-sm transition whitespace-nowrap">
+                            <svg class="w-4 h-4 mr-2 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                            </svg>
+                            Meldung bestätigen
+                        </button>
+                    </div>
                 </div>
             </div>
         </section>
@@ -670,11 +759,6 @@
             <div>
                 <span class="font-bold text-white">Schützengau Grafenau</span> • Entwurf Erweiterungsmodul „Jugendveranstaltungen“
             </div>
-            <div class="flex space-x-4">
-                <span>Impressum</span>
-                <span>Datenschutz</span>
-                <span>Kontakt</span>
-            </div>
         </div>
     </footer>
 
@@ -683,13 +767,141 @@
         <span id="toast-message">Hinweis</span>
     </div>
 
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Globale Hilfsfunktionen für Cloud-Anbindung bereitstellen
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'gau-grafenau-jugend-portal';
+        let cloudDb = null;
+        let cloudUser = null;
+        let cloudDocRef = null;
+
+        async function initCloudDatabase() {
+            const indicator = document.getElementById('cloud-sync-indicator');
+            try {
+                // Falls eine Umgebungskonfiguration vorhanden ist, diese nutzen;
+                // für eigenes Hosting auf GitHub Pages hier die eigene Config eintragen.
+                const hasEnvConfig = typeof __firebase_config !== 'undefined';
+                const firebaseConfig = hasEnvConfig
+                    ? JSON.parse(__firebase_config)
+                    : {
+                        // HIER eigene Cloud-Konfiguration für GitHub Pages eintragen (optional für lokalen Test):
+                        apiKey: "",
+                        authDomain: "",
+                        projectId: "",
+                        storageBucket: "",
+                        messagingSenderId: "",
+                        appId: ""
+                    };
+
+                if (!firebaseConfig.projectId) {
+                    if (indicator) {
+                        indicator.className = "inline-flex items-center gap-1.5 text-xs font-semibold text-amber-700 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-full";
+                        indicator.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span> Lokaler Modus (Config fehlt)';
+                    }
+                    return;
+                }
+
+                const app = initializeApp(firebaseConfig);
+                const auth = getAuth(app);
+                cloudDb = getFirestore(app);
+
+                // Zuerst anmelden (Custom Token falls vorhanden, sonst anonym)
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    const cred = await signInWithCustomToken(auth, __initial_auth_token);
+                    cloudUser = cred.user;
+                } else {
+                    const cred = await signInAnonymously(auth);
+                    cloudUser = cred.user;
+                }
+
+                if (!cloudUser) return;
+
+                // Strikter Pfad für gemeinsame Portal-Daten
+                cloudDocRef = doc(cloudDb, 'artifacts', appId, 'public', 'data', 'portalState', 'main');
+
+                // Live-Synchronisation bei Änderungen durch andere Vereine oder Admin
+                onSnapshot(cloudDocRef, (snapshot) => {
+                    if (snapshot.exists()) {
+                        const remoteData = snapshot.data();
+                        if (remoteData && remoteData.payload) {
+                            try {
+                                const parsed = JSON.parse(remoteData.payload);
+                                window.applyRemotePortalData(parsed);
+                            } catch (err) {
+                                console.warn("Fehler beim Lesen der Cloud-Daten:", err);
+                            }
+                        }
+                    }
+                    if (indicator) {
+                        indicator.className = "inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full";
+                        indicator.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Online-Datenbank live';
+                    }
+                }, (error) => {
+                    console.warn("Cloud-Sync Fehler:", error);
+                    if (indicator) {
+                        indicator.className = "inline-flex items-center gap-1.5 text-xs font-semibold text-red-700 bg-red-50 border border-red-200 px-2 py-0.5 rounded-full";
+                        indicator.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-red-500"></span> Sync-Fehler';
+                    }
+                });
+
+            } catch (err) {
+                console.warn("Cloud-Datenbank konnte nicht gestartet werden:", err);
+            }
+        }
+
+        // Speichert den aktuellen Portal-Stand in die Online-Datenbank
+        window.savePortalDataToCloud = async function(dataObj) {
+            if (!cloudUser || !cloudDocRef) return;
+            try {
+                await setDoc(cloudDocRef, {
+                    payload: JSON.stringify(dataObj),
+                    updatedAt: new Date().toISOString()
+                });
+            } catch (err) {
+                console.warn("Fehler beim Speichern in der Cloud:", err);
+            }
+        };
+
+        window.addEventListener('DOMContentLoaded', () => {
+            initCloudDatabase();
+        });
+    </script>
+
     <script>
-        // Beispiel-Vereinsdatenbank für den Schützengau Grafenau (Demo-Zwecke)
-        const DEMO_CLUBS = {
-            "2040101": { name: "Schützengesellschaft Grafenau e.V.", short: "SG Grafenau", password: "demo" },
-            "2040108": { name: "Schützenverein Schönberg e.V.", short: "SV Schönberg", password: "demo" },
-            "2040114": { name: "Feuerschützengesellschaft Spiegelau e.V.", short: "FSG Spiegelau", password: "demo" },
-            "2040122": { name: "Sportschützenverein Innernzell e.V.", short: "SSV Innernzell", password: "demo" }
+        // ZENTRALE VEREINSKONFIGURATION (Vereinsnummer dient zugleich als initiales Passwort)
+        const CLUB_CONFIG = {
+            "304002": { name: "Schloßschützen Eberhardsreuth eV", short: "Eberhardsreuth", password: "304002" },
+            "304003": { name: "Dorfschützen Entschenreuth", short: "Entschenreuth", password: "304003" },
+            "304004": { name: "Sachsenschützen Grafenhütt", short: "Grafenhütt", password: "304004" },
+            "304006": { name: "SG Eintracht Grafenau", short: "SG Eintracht", password: "304006" },
+            "304008": { name: "SG Gemütlichkeit Grafenau 1920 eV", short: "SG Gemütlichkeit", password: "304008" },
+            "304009": { name: "Kgl. priv. FSG Grafenau v 1587", short: "FSG Grafenau", password: "304009" },
+            "304010": { name: "Altensteinschützen Großarmschlag eV", short: "Großarmschlag", password: "304010" },
+            "304012": { name: "Burgschützen Hundsruck", short: "Hundsruck", password: "304012" },
+            "304013": { name: "Hessensteinschützen Klingenbrunn", short: "Klingenbrunn", password: "304013" },
+            "304014": { name: "Stoabergschützen Lichteneck", short: "Lichteneck", password: "304014" },
+            "304015": { name: "Steinbüglschützen Neudorf", short: "Neudorf", password: "304015" },
+            "304016": { name: "Brigidaschützen Preying", short: "Preying", password: "304016" },
+            "304017": { name: "Waldschützen Neuschönau", short: "Neuschönau", password: "304017" },
+            "304018": { name: "Lindenschützen Oberhüttensölden", short: "Oberhüttensölden", password: "304018" },
+            "304019": { name: "Birkenschützen Quetsch", short: "Birkensch. Quetsch", password: "304019" },
+            "304020": { name: "Bayerwaldschützen Riedlhütte eV", short: "Riedlhütte", password: "304020" },
+            "304021": { name: "Rosenschützen Rosenau", short: "Rosenau", password: "304021" },
+            "304022": { name: "Windhochschützen Solla eV", short: "Solla", password: "304022" },
+            "304023": { name: "SSG Grafenauer-Land", short: "SSG Grafenauer-Land", password: "304023" },
+            "304024": { name: "SV Waldeslust Schönberg v 1924", short: "Schönberg", password: "304024" },
+            "304025": { name: "Altschützen St. Oswald", short: "St. Oswald", password: "304025" },
+            "304027": { name: "Sonnenwaldschützen Kniereit eV", short: "Kniereit", password: "304027" },
+            "304028": { name: "Dianaschützen Eppenschlag", short: "Eppenschlag", password: "304028" },
+            "304030": { name: "Lindenschützen Innernzell", short: "Innernzell", password: "304030" },
+            "304032": { name: "Hubertusschützen Zenting", short: "Zenting", password: "304032" },
+            "304033": { name: "Jagd- u. Sportschützen Quetsch e.V.", short: "JSS Quetsch", password: "304033" },
+            "304035": { name: "Waldlerschützen Rötz", short: "Rötz", password: "304035" },
+            "304036": { name: "Finkenschützen Thurmansbang", short: "Thurmansbang", password: "304036" },
+            "304038": { name: "St. Härmannschützen Oberkreuzberg", short: "Oberkreuzberg", password: "304038" }
         };
 
         const DISCIPLINES = [
@@ -701,81 +913,166 @@
             "Bogen"
         ];
 
-        const STORAGE_KEY = "gau_grafenau_jugend_portal_v1";
+        const STORAGE_KEY = "gau_grafenau_jugend_portal_live_v1";
 
-        // Ausgangsdaten für realistische Demo-Tests (Vereins-Backup + bereits vorhandene Meldungen)
-        const INITIAL_DATA = {
-            "2040101": {
-                backup: [
-                    { id: "s1", lastName: "Eder", firstName: "Lukas", birthYear: 2010, defaultDiscipline: "Luftgewehr" },
-                    { id: "s2", lastName: "Bauer", firstName: "Anna-Lena", birthYear: 2009, defaultDiscipline: "Luftgewehr" },
-                    { id: "s3", lastName: "Stadler", firstName: "Jonas", birthYear: 2013, defaultDiscipline: "Lichtgewehr" },
-                    { id: "s4", lastName: "Wimmer", firstName: "Sophia", birthYear: 2008, defaultDiscipline: "Luftpistole" },
-                    { id: "s5", lastName: "Krenn", firstName: "Tobias", birthYear: 2011, defaultDiscipline: "Luftgewehr" }
-                ],
-                registrations: {
-                    "Jugendfernwettkämpfe": [
-                        { shooterId: "s1", lastName: "Eder", firstName: "Lukas", birthYear: 2010, discipline: "Luftgewehr" },
-                        { shooterId: "s2", lastName: "Bauer", firstName: "Anna-Lena", birthYear: 2009, discipline: "Luftgewehr" }
-                    ],
-                    "Jugendpokal": [
-                        { shooterId: "s1", lastName: "Eder", firstName: "Lukas", birthYear: 2010, discipline: "Luftgewehr" }
-                    ],
-                    "Nikolausschießen": []
-                }
-            },
-            "2040108": {
-                backup: [
-                    { id: "s10", lastName: "Schuster", firstName: "Felix", birthYear: 2012, defaultDiscipline: "Lichtgewehr" },
-                    { id: "s11", lastName: "Huber", firstName: "Lena", birthYear: 2010, defaultDiscipline: "Luftgewehr" },
-                    { id: "s12", lastName: "Pfeffer", firstName: "Simon", birthYear: 2009, defaultDiscipline: "Luftpistole" }
-                ],
-                registrations: {
-                    "Jugendfernwettkämpfe": [
-                        { shooterId: "s11", lastName: "Huber", firstName: "Lena", birthYear: 2010, discipline: "Luftgewehr" }
-                    ],
-                    "Jugendpokal": [],
-                    "Nikolausschießen": [
-                        { shooterId: "s10", lastName: "Schuster", firstName: "Felix", birthYear: 2012, discipline: "Lichtgewehr" },
-                        { shooterId: "s11", lastName: "Huber", firstName: "Lena", birthYear: 2010, discipline: "Luftgewehr" }
-                    ]
-                }
-            }
-        };
+        const EVENT_NAMES = ["Jugendfernwettkämpfe", "Jugendpokal", "Nikolausschießen"];
+
+        // Keine vorgefüllten Demo-Daten in der scharfen Version
+        const INITIAL_DATA = {};
 
         let portalData = loadPortalData();
         let currentClub = null;
         let currentEventName = null;
+        let adminSelectedClubNumber = null;
         let toastTimeout = null;
 
         /**
-         * Lädt den aktuellen Stand aus localStorage oder initialisiert ihn
+         * Lädt gespeicherte Portal-Daten aus dem localStorage
          */
         function loadPortalData() {
             try {
                 const raw = localStorage.getItem(STORAGE_KEY);
-                if (raw) {
-                    return JSON.parse(raw);
-                }
+                if (!raw) return JSON.parse(JSON.stringify(INITIAL_DATA));
+                const parsed = JSON.parse(raw);
+                return parsed && typeof parsed === 'object' ? parsed : {};
             } catch (e) {
-                console.warn("Storage nicht verfügbar, nutze Sitzungsdaten.");
+                console.warn("Konnte localStorage nicht laden:", e);
+                return {};
             }
-            return JSON.parse(JSON.stringify(INITIAL_DATA));
         }
 
         /**
-         * Speichert Änderungen persistent im Browser
+         * Liefert das aktuelle Passwort eines Vereins (individuell geändert oder Vereinsnummer)
+         */
+        function getClubPassword(clubNumber) {
+            const clubStore = ensureClubData(clubNumber);
+            if (clubStore.customPassword) {
+                return clubStore.customPassword;
+            }
+            return CLUB_CONFIG[clubNumber] ? CLUB_CONFIG[clubNumber].password : "";
+        }
+
+        /**
+         * Liefert den Freigabestatus der drei Veranstaltungen (standardmäßig alle geöffnet)
+         */
+        function getEventStatus() {
+            if (!portalData._eventStatus || typeof portalData._eventStatus !== 'object') {
+                portalData._eventStatus = {
+                    "Jugendfernwettkämpfe": true,
+                    "Jugendpokal": true,
+                    "Nikolausschießen": true
+                };
+            }
+            EVENT_NAMES.forEach(name => {
+                if (typeof portalData._eventStatus[name] !== 'boolean') {
+                    portalData._eventStatus[name] = true;
+                }
+            });
+            return portalData._eventStatus;
+        }
+
+        /**
+         * Schaltet die Sichtbarkeit des Passworts im Login-Formular um
+         */
+        function togglePasswordVisibility() {
+            const input = document.getElementById('passwort');
+            if (!input) return;
+            input.type = input.type === 'password' ? 'text' : 'password';
+        }
+
+        /**
+         * Rendert die Tabelle der aktuell für eine Veranstaltung gemeldeten Schützen
+         */
+        function renderRegistrationsTable() {
+            if (!currentClub || !currentEventName) return;
+            const clubStore = ensureClubData(currentClub.number);
+            const regs = clubStore.registrations[currentEventName] || [];
+
+            const badgeEl = document.getElementById('detail-registered-badge');
+            if (badgeEl) {
+                badgeEl.textContent = regs.length + (regs.length === 1 ? ' Schütze gemeldet' : ' Schützen gemeldet');
+            }
+
+            const emptyBox = document.getElementById('empty-registrations-box');
+            const tableWrapper = document.getElementById('registrations-table-wrapper');
+            const tbody = document.getElementById('registrations-tbody');
+
+            if (regs.length === 0) {
+                if (emptyBox) emptyBox.classList.remove('hidden');
+                if (tableWrapper) tableWrapper.classList.add('hidden');
+                if (tbody) tbody.innerHTML = '';
+                return;
+            }
+
+            if (emptyBox) emptyBox.classList.add('hidden');
+            if (tableWrapper) tableWrapper.classList.remove('hidden');
+
+            if (tbody) {
+                tbody.innerHTML = regs.map((entry, idx) => {
+                    const rowBg = idx % 2 === 0 ? 'bg-white' : 'bg-slate-50';
+                    const ageClass = getBssbAgeClass(entry.birthYear);
+                    return `
+                        <tr class="${rowBg} hover:bg-blue-50/50 transition">
+                            <td class="py-2.5 px-3.5 font-semibold text-slate-500 whitespace-nowrap">${idx + 1}</td>
+                            <td class="py-2.5 px-3.5 font-bold text-slate-900 sticky left-0 z-10 ${rowBg} shadow-[2px_0_5px_-2px_rgba(0,0,0,0.08)] whitespace-nowrap">${escapeHtml(entry.lastName)}</td>
+                            <td class="py-2.5 px-3.5 text-slate-800 whitespace-nowrap">${escapeHtml(entry.firstName)}</td>
+                            <td class="py-2.5 px-3.5 font-mono text-xs text-slate-700 whitespace-nowrap">${escapeHtml(String(entry.birthYear))}</td>
+                            <td class="py-2.5 px-3.5 text-xs font-semibold text-bssb-blue whitespace-nowrap">${escapeHtml(ageClass)}</td>
+                            <td class="py-2.5 px-3.5 text-slate-800 whitespace-nowrap">${escapeHtml(entry.discipline)}</td>
+                            <td class="py-2.5 px-3.5 text-right whitespace-nowrap">
+                                <button type="button" onclick="removeRegistration(${idx})" class="px-2.5 py-1 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs font-bold transition">
+                                    Entfernen
+                                </button>
+                            </td>
+                        </tr>
+                    `;
+                }).join('');
+            }
+        }
+
+        /**
+         * Speichert die aktuellen Portal-Daten in der Online-Datenbank (und als Fallback lokal)
          */
         function savePortalData() {
             try {
                 localStorage.setItem(STORAGE_KEY, JSON.stringify(portalData));
             } catch (e) {
-                console.warn("Konnte Daten nicht im localStorage sichern.");
+                console.warn("Konnte localStorage nicht speichern:", e);
+            }
+            if (typeof window.savePortalDataToCloud === 'function') {
+                window.savePortalDataToCloud(portalData);
             }
         }
 
         /**
-         * Stellt sicher, dass für jeden Verein eine gültige Datenstruktur existiert
+         * Übernimmt Live-Daten aus der Online-Datenbank und aktualisiert die geöffnete Ansicht
+         */
+        window.applyRemotePortalData = function(remoteData) {
+            if (!remoteData || typeof remoteData !== 'object') return;
+            portalData = remoteData;
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(portalData));
+            } catch (e) {
+                // ignorieren
+            }
+            // Aktuelle Ansichten live neu zeichnen
+            if (currentClub) {
+                updateDashboardCounters();
+                if (currentEventName) {
+                    renderRegistrationsTable();
+                }
+            }
+            renderAdminEventToggles();
+            if (adminSelectedClubNumber) {
+                const detailView = document.getElementById('view-admin-club-detail');
+                if (detailView && !detailView.classList.contains('hidden')) {
+                    switchAdminClubTab('participants');
+                }
+            }
+        };
+
+        /**
+         * Stellt sicher, dass für einen Verein die Datenstruktur existiert
          */
         function ensureClubData(clubNumber) {
             if (!portalData[clubNumber]) {
@@ -788,14 +1085,26 @@
                     }
                 };
             }
+            if (!portalData[clubNumber].backup) {
+                portalData[clubNumber].backup = [];
+            }
+            if (!portalData[clubNumber].registrations) {
+                portalData[clubNumber].registrations = {};
+            }
+            ["Jugendfernwettkämpfe", "Jugendpokal", "Nikolausschießen"].forEach(ev => {
+                if (!portalData[clubNumber].registrations[ev]) {
+                    portalData[clubNumber].registrations[ev] = [];
+                }
+            });
             return portalData[clubNumber];
         }
 
         /**
-         * Berechnet die BSSB-Altersklasse anhand des Jahrgangs (Sportjahr 2026/2027)
+         * Berechnet die ungefähre BSSB-Altersklasse anhand des Geburtsjahrgangs
          */
         function getBssbAgeClass(birthYear) {
-            const age = 2026 - Number(birthYear);
+            const currentYear = new Date().getFullYear();
+            const age = currentYear - Number(birthYear);
             if (age <= 12) return "Schüler II / Licht";
             if (age <= 14) return "Schüler I";
             if (age <= 16) return "Jugend";
@@ -805,37 +1114,100 @@
         }
 
         /**
-         * Aktualisiert die Zähler auf den drei Veranstaltungs-Kacheln der Vereinsübersicht
+         * Aktualisiert die Zähler-Badges auf den drei Veranstaltungs-Kacheln und beim Backup
          */
         function updateDashboardCounters() {
             if (!currentClub) return;
             const clubStore = ensureClubData(currentClub.number);
-
             const jfwkCount = (clubStore.registrations["Jugendfernwettkämpfe"] || []).length;
             const pokalCount = (clubStore.registrations["Jugendpokal"] || []).length;
             const nikolausCount = (clubStore.registrations["Nikolausschießen"] || []).length;
 
-            document.getElementById("badge-count-jfwk").textContent = jfwkCount + " gemeldet";
-            document.getElementById("badge-count-pokal").textContent = pokalCount + " gemeldet";
-            document.getElementById("badge-count-nikolaus").textContent = nikolausCount + " gemeldet";
-            document.getElementById("club-backup-count").textContent = clubStore.backup.length + " Schützen";
+            const jfwkBadge = document.getElementById("badge-count-jfwk");
+            const pokalBadge = document.getElementById("badge-count-pokal");
+            const nikolausBadge = document.getElementById("badge-count-nikolaus");
+            const backupCountEl = document.getElementById("club-backup-count");
+
+            if (jfwkBadge) jfwkBadge.textContent = jfwkCount + " gemeldet";
+            if (pokalBadge) pokalBadge.textContent = pokalCount + " gemeldet";
+            if (nikolausBadge) nikolausBadge.textContent = nikolausCount + " gemeldet";
+            if (backupCountEl) {
+                const bCount = clubStore.backup.length;
+                backupCountEl.textContent = bCount + (bCount === 1 ? " Schütze" : " Schützen");
+            }
         }
 
         /**
-         * Setzt die Demo-Daten auf den Ausgangszustand zurück
+         * Exportiert die aktuelle Veranstaltungsmeldung als CSV-Datei (Excel-kompatibel)
          */
-        function resetDemoData() {
-            portalData = JSON.parse(JSON.stringify(INITIAL_DATA));
-            savePortalData();
-            updateDashboardCounters();
-            showToast("Demo-Daten und Vereins-Backup wurden auf den Ausgangszustand zurückgesetzt.");
+        function exportEventCsv() {
+            if (!currentClub || !currentEventName) return;
+            const clubStore = ensureClubData(currentClub.number);
+            const list = clubStore.registrations[currentEventName] || [];
+            if (list.length === 0) {
+                showToast("Es sind noch keine Schützen zum Exportieren gemeldet.");
+                return;
+            }
+            const header = ["Verein", "Vereinsnummer", "Veranstaltung", "Name", "Vorname", "Jahrgang", "BSSB-Klasse", "Disziplin"];
+            const rows = list.map(entry => [
+                currentClub.name,
+                currentClub.number,
+                currentEventName,
+                entry.lastName,
+                entry.firstName,
+                entry.birthYear,
+                getBssbAgeClass(entry.birthYear),
+                entry.discipline
+            ]);
+            downloadCsv([header, ...rows], `${currentClub.short}_${currentEventName}.csv`);
+            showToast("CSV-Liste für " + currentEventName + " wurde heruntergeladen.");
         }
 
         /**
-         * Wechselt zwischen den 4 Ansichten des Klickpfads
+         * Exportiert das komplette Vereins-Stammdaten-Backup als CSV-Datei
+         */
+        function exportClubBackupCsv() {
+            if (!currentClub) return;
+            const clubStore = ensureClubData(currentClub.number);
+            if (clubStore.backup.length === 0) {
+                showToast("Das Vereins-Backup ist noch leer.");
+                return;
+            }
+            const header = ["Name", "Vorname", "Jahrgang", "BSSB-Klasse", "Standard-Disziplin"];
+            const rows = clubStore.backup.map(s => [
+                s.lastName,
+                s.firstName,
+                s.birthYear,
+                getBssbAgeClass(s.birthYear),
+                s.defaultDiscipline
+            ]);
+            downloadCsv([header, ...rows], `${currentClub.short}_Schuetzen_Backup.csv`);
+            showToast("Vereins-Backup wurde als CSV heruntergeladen.");
+        }
+
+        /**
+         * Erzeugt und startet einen CSV-Download (mit UTF-8 BOM für Excel)
+         */
+        function downloadCsv(rows, filename) {
+            const csvContent = "\uFEFF" + rows
+                .map(row => row.map(val => `"${String(val).replace(/"/g, '""')}"`).join(";"))
+                .join("\r\n");
+            const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = filename.replace(/\s+/g, "_");
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        /**
+         * Wechselt zwischen den Ansichten des Klickpfads
          */
         function navigateTo(viewId) {
-            const views = ['jugend-start', 'login', 'club-dashboard', 'event-detail'];
+            const views = ['jugend-start', 'login', 'club-dashboard', 'event-detail', 'admin-dashboard', 'admin-club-detail'];
             views.forEach(id => {
                 const el = document.getElementById('view-' + id);
                 if (el) {
@@ -847,45 +1219,51 @@
             const extraCrumb = document.getElementById('breadcrumb-extra');
             const stepIndicator = document.getElementById('step-indicator');
 
-            if (viewId === 'jugend-start') {
-                extraCrumb.classList.add('hidden');
-                stepIndicator.textContent = 'Schritt 1 von 4 – Jugend-Übersicht';
-            } else if (viewId === 'login') {
-                extraCrumb.classList.remove('hidden');
-                extraCrumb.innerHTML = '<span>/</span> <span class="font-semibold text-slate-800">Anmeldung Jugendveranstaltungen</span>';
-                stepIndicator.textContent = 'Schritt 2 von 4 – Vereins-Login';
-            } else if (viewId === 'club-dashboard') {
-                extraCrumb.classList.remove('hidden');
-                extraCrumb.innerHTML = '<span>/</span> <span class="font-semibold text-slate-800">Vereinsbereich</span>';
-                stepIndicator.textContent = 'Schritt 3 von 4 – Veranstaltungsauswahl';
-                updateDashboardCounters();
-            } else if (viewId === 'event-detail') {
-                stepIndicator.textContent = 'Schritt 4 von 4 – Veranstaltungsmeldung';
+            if (extraCrumb) {
+                if (viewId === 'jugend-start') {
+                    extraCrumb.classList.add('hidden');
+                    extraCrumb.innerHTML = '';
+                } else if (viewId === 'login') {
+                    extraCrumb.classList.remove('hidden');
+                    extraCrumb.innerHTML = '<span>/</span> <span class="font-semibold text-slate-800">Anmeldung Jugendveranstaltungen</span>';
+                } else if (viewId === 'admin-dashboard') {
+                    extraCrumb.classList.remove('hidden');
+                    extraCrumb.innerHTML = '<span>/</span> <span class="font-semibold text-slate-800">Admin – Vereine verwalten</span>';
+                } else if (viewId === 'admin-club-detail') {
+                    extraCrumb.classList.remove('hidden');
+                    extraCrumb.innerHTML = '<span>/</span> <span class="font-semibold text-slate-800">Admin – Vereinsdetails</span>';
+                } else if (viewId === 'club-dashboard') {
+                    extraCrumb.classList.remove('hidden');
+                    extraCrumb.innerHTML = '<span>/</span> <span class="font-semibold text-slate-800">Vereinsbereich</span>';
+                } else if (viewId === 'event-detail') {
+                    extraCrumb.classList.remove('hidden');
+                    extraCrumb.innerHTML = '<span>/</span> <span class="font-semibold text-slate-800">Veranstaltungsmeldung</span>';
+                }
+            }
+
+            if (stepIndicator) {
+                if (viewId === 'jugend-start') {
+                    stepIndicator.textContent = 'Jugend-Übersicht';
+                } else if (viewId === 'login') {
+                    stepIndicator.textContent = 'Vereins-Login';
+                } else if (viewId === 'admin-dashboard') {
+                    stepIndicator.textContent = 'Administration';
+                    renderAdminEventToggles();
+                } else if (viewId === 'admin-club-detail') {
+                    stepIndicator.textContent = 'Vereinsverwaltung';
+                } else if (viewId === 'club-dashboard') {
+                    stepIndicator.textContent = 'Veranstaltungsauswahl';
+                    updateDashboardCounters();
+                } else if (viewId === 'event-detail') {
+                    stepIndicator.textContent = 'Veranstaltungsmeldung';
+                }
             }
 
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         /**
-         * Füllt die Demo-Zugangsdaten per Klick in das Login-Formular ein
-         */
-        function fillDemoCredentials(clubNumber, password) {
-            document.getElementById('vereinsnummer').value = clubNumber;
-            document.getElementById('passwort').value = password;
-            document.getElementById('login-error').classList.add('hidden');
-            showToast('Demo-Zugangsdaten für Vereinsnummer ' + clubNumber + ' eingefügt.');
-        }
-
-        /**
-         * Schaltet Passwort-Sichtbarkeit um
-         */
-        function togglePasswordVisibility() {
-            const pwInput = document.getElementById('passwort');
-            pwInput.type = pwInput.type === 'password' ? 'text' : 'password';
-        }
-
-        /**
-         * Verarbeitet den Login mit Vereinsnummer und Passwort
+         * Verarbeitet den Login mit Vereinsnummer und Passwort (oder Admin-Login)
          */
         function handleLogin(event) {
             event.preventDefault();
@@ -893,17 +1271,27 @@
             const password = document.getElementById('passwort').value.trim();
             const errorBox = document.getElementById('login-error');
 
-            // Prüfung gegen Demo-Vereine (oder beliebige 7-stellige Nummer mit Passwort "demo" für maximale Testfreiheit)
-            let matchedClub = DEMO_CLUBS[clubNumber];
-            if (!matchedClub && /^\d{6,8}$/.test(clubNumber) && password === 'demo') {
-                matchedClub = {
-                    name: 'Schützenverein Musterort e.V. (Nr. ' + clubNumber + ')',
-                    short: 'Verein ' + clubNumber,
-                    password: 'demo'
-                };
+            // Admin-Zugang prüfen
+            if (clubNumber === 'admin' && password === 'admin') {
+                errorBox.classList.add('hidden');
+                currentClub = null;
+                currentEventName = null;
+
+                const badge = document.getElementById('header-user-badge');
+                badge.classList.remove('hidden');
+                badge.classList.add('flex');
+                document.getElementById('header-club-short').textContent = 'Admin';
+
+                renderAdminClubsTable();
+                renderAdminEventToggles();
+                navigateTo('admin-dashboard');
+                return;
             }
 
-            if (matchedClub && matchedClub.password === password) {
+            // Strenge Prüfung gegen die hinterlegte Vereinsliste
+            const matchedClub = CLUB_CONFIG[clubNumber];
+
+            if (matchedClub && getClubPassword(clubNumber) === password) {
                 errorBox.classList.add('hidden');
                 currentClub = { number: clubNumber, ...matchedClub };
                 ensureClubData(clubNumber);
@@ -925,72 +1313,236 @@
         }
 
         /**
-         * Öffnet das Meldeformular für eine der drei Jugendveranstaltungen
+         * Befüllt die Admin-Tabelle "Vereine verwalten" mit allen Vereinen aus CLUB_CONFIG
          */
-        function openEventDetail(eventName) {
-            if (!currentClub) {
-                navigateTo('login');
-                return;
-            }
-            currentEventName = eventName;
-            document.getElementById('detail-club-label').textContent = currentClub.name + ' (Vereins-Nr. ' + currentClub.number + ')';
-            document.getElementById('detail-event-title').textContent = eventName + ' – Teilnehmermeldung';
+        function renderAdminClubsTable() {
+            const tbody = document.getElementById('admin-clubs-tbody');
+            const countBadge = document.getElementById('admin-clubs-count');
+            const entries = Object.entries(CLUB_CONFIG);
 
-            const extraCrumb = document.getElementById('breadcrumb-extra');
-            extraCrumb.innerHTML = '<span>/</span> <button onclick="navigateTo(\'club-dashboard\')" class="text-bssb-blue hover:underline font-semibold">Vereinsbereich</button> <span>/</span> <span class="font-semibold text-slate-800">' + eventName + '</span>';
-
-            renderRegistrationsTable();
-            navigateTo('event-detail');
-        }
-
-        /**
-         * Rendert die Tabelle aller für diesen Wettbewerb gemeldeten Schützen
-         */
-        function renderRegistrationsTable() {
-            if (!currentClub || !currentEventName) return;
-            const clubStore = ensureClubData(currentClub.number);
-            const list = clubStore.registrations[currentEventName] || [];
-
-            const badge = document.getElementById('detail-registered-badge');
-            badge.textContent = list.length + (list.length === 1 ? ' Schütze gemeldet' : ' Schützen gemeldet');
-
-            const emptyBox = document.getElementById('empty-registrations-box');
-            const tableWrapper = document.getElementById('registrations-table-wrapper');
-            const tbody = document.getElementById('registrations-tbody');
-
-            if (list.length === 0) {
-                emptyBox.classList.remove('hidden');
-                tableWrapper.classList.add('hidden');
-                tbody.innerHTML = '';
-                return;
+            if (countBadge) {
+                countBadge.textContent = entries.length + (entries.length === 1 ? ' Verein' : ' Vereine');
             }
 
-            emptyBox.classList.add('hidden');
-            tableWrapper.classList.remove('hidden');
-
-            tbody.innerHTML = list.map((entry, index) => {
+            if (!tbody) return;
+            tbody.innerHTML = entries.map(([clubNumber, club], index) => {
                 const rowBg = index % 2 === 0 ? 'bg-white' : 'bg-slate-50';
-                const ageClass = getBssbAgeClass(entry.birthYear);
                 return `
-                    <tr class="${rowBg} hover:bg-blue-50/60 transition">
-                        <td class="py-2.5 px-3.5 font-semibold text-slate-500 whitespace-nowrap">${index + 1}</td>
-                        <td class="py-2.5 px-3.5 font-bold text-slate-900 sticky left-0 z-10 ${rowBg} shadow-[2px_0_5px_-2px_rgba(0,0,0,0.08)] whitespace-nowrap">${escapeHtml(entry.lastName)}</td>
-                        <td class="py-2.5 px-3.5 font-medium text-slate-800 whitespace-nowrap">${escapeHtml(entry.firstName)}</td>
-                        <td class="py-2.5 px-3.5 font-mono text-xs text-slate-700 whitespace-nowrap">${entry.birthYear}</td>
-                        <td class="py-2.5 px-3.5 whitespace-nowrap">
-                            <span class="px-2 py-0.5 rounded-md text-xs font-semibold bg-slate-200/80 text-slate-700">${ageClass}</span>
-                        </td>
-                        <td class="py-2.5 px-3.5 whitespace-nowrap">
-                            <span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-bssb-light text-bssb-blue">${escapeHtml(entry.discipline)}</span>
-                        </td>
-                        <td class="py-2.5 px-3.5 text-right whitespace-nowrap">
-                            <button onclick="removeRegistration(${index})" class="px-2.5 py-1 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 font-semibold text-xs border border-red-200 transition">
-                                Entfernen
-                            </button>
+                    <tr onclick="openAdminClubDetail('${escapeHtml(clubNumber)}')" class="${rowBg} hover:bg-blue-50/70 transition cursor-pointer">
+                        <td class="py-3 px-4 font-semibold text-slate-500 whitespace-nowrap">${index + 1}</td>
+                        <td class="py-3 px-4 font-bold text-slate-900 whitespace-nowrap">${escapeHtml(club.name)}</td>
+                        <td class="py-3 px-4 font-mono text-sm font-semibold text-bssb-blue whitespace-nowrap">${escapeHtml(clubNumber)}</td>
+                        <td class="py-3 px-4 text-right whitespace-nowrap">
+                            <span class="inline-flex items-center px-3 py-1 rounded-lg bg-bssb-light text-bssb-blue text-xs font-bold">Öffnen &rarr;</span>
                         </td>
                     </tr>
                 `;
             }).join('');
+        }
+
+        /**
+         * Rendert die Schalter zum Öffnen/Schließen der Meldungen im Admin-Menü
+         */
+        function renderAdminEventToggles() {
+            const container = document.getElementById('admin-event-toggles');
+            if (!container) return;
+            const status = getEventStatus();
+
+            container.innerHTML = EVENT_NAMES.map(name => {
+                const isOpen = status[name] !== false;
+                return `
+                    <div class="rounded-xl border ${isOpen ? 'border-emerald-200 bg-emerald-50/50' : 'border-red-200 bg-red-50/50'} p-4 flex flex-col justify-between gap-3">
+                        <div>
+                            <span class="inline-block px-2 py-0.5 rounded-md text-xs font-bold ${isOpen ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-800'}">
+                                ${isOpen ? 'Meldung geöffnet' : 'Meldung geschlossen'}
+                            </span>
+                            <h4 class="font-bold text-slate-900 mt-1.5">${escapeHtml(name)}</h4>
+                        </div>
+                        <button onclick="toggleEventRegistration('${escapeHtml(name)}')" class="w-full py-2 px-3 rounded-xl text-xs font-bold transition shadow-xs ${isOpen ? 'bg-red-600 hover:bg-red-700 text-white' : 'bg-emerald-600 hover:bg-emerald-700 text-white'}">
+                            ${isOpen ? 'Meldung schließen' : 'Meldung öffnen'}
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        /**
+         * Schaltet den Meldestatus einer Veranstaltung um
+         */
+        function toggleEventRegistration(eventName) {
+            const status = getEventStatus();
+            status[eventName] = !status[eventName];
+            savePortalData();
+            renderAdminEventToggles();
+            showToast(eventName + ': Meldung wurde ' + (status[eventName] ? 'geöffnet' : 'geschlossen') + '.');
+        }
+
+        /**
+         * Öffnet die Detailansicht eines Vereins im Admin-Menü
+         */
+        function openAdminClubDetail(clubNumber) {
+            const club = CLUB_CONFIG[clubNumber];
+            if (!club) return;
+            adminSelectedClubNumber = clubNumber;
+            ensureClubData(clubNumber);
+
+            document.getElementById('admin-detail-club-number').textContent = clubNumber;
+            document.getElementById('admin-detail-club-name').textContent = club.name;
+
+            navigateTo('admin-club-detail');
+            switchAdminClubTab('shooters');
+        }
+
+        /**
+         * Wechselt zwischen den drei Untermenüs im Admin-Vereinsbereich
+         */
+        function switchAdminClubTab(tab) {
+            const tabs = ['shooters', 'participants', 'password'];
+            tabs.forEach(t => {
+                const btn = document.getElementById('admin-tab-' + t);
+                if (!btn) return;
+                if (t === tab) {
+                    btn.className = 'p-4 rounded-2xl border-2 text-left transition bg-bssb-blue text-white border-bssb-blue shadow-sm';
+                } else {
+                    btn.className = 'p-4 rounded-2xl border-2 text-left transition bg-white text-slate-800 border-slate-200 hover:border-bssb-blue';
+                }
+            });
+
+            const container = document.getElementById('admin-club-tab-content');
+            const clubStore = ensureClubData(adminSelectedClubNumber);
+            const club = CLUB_CONFIG[adminSelectedClubNumber];
+
+            if (tab === 'shooters') {
+                const list = clubStore.backup || [];
+                if (list.length === 0) {
+                    container.innerHTML = '<p class="text-sm text-slate-500">Für diesen Verein sind noch keine Schützen im Backup gespeichert.</p>';
+                    return;
+                }
+                container.innerHTML = `
+                    <h3 class="text-base font-bold text-slate-900 mb-3">Gespeicherte Schützen (${list.length})</h3>
+                    <div class="overflow-x-auto border border-slate-200 rounded-xl">
+                        <table class="w-full text-left text-sm border-collapse">
+                            <thead class="bg-slate-100 border-b border-slate-200 text-xs uppercase text-slate-600">
+                                <tr>
+                                    <th class="py-2.5 px-4">Name</th>
+                                    <th class="py-2.5 px-4">Vorname</th>
+                                    <th class="py-2.5 px-4">Jahrgang</th>
+                                    <th class="py-2.5 px-4">Standard-Disziplin</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200">
+                                ${list.map(s => `
+                                    <tr class="bg-white">
+                                        <td class="py-2.5 px-4 font-bold text-slate-900">${escapeHtml(s.lastName)}</td>
+                                        <td class="py-2.5 px-4">${escapeHtml(s.firstName)}</td>
+                                        <td class="py-2.5 px-4 font-mono text-xs">${s.birthYear}</td>
+                                        <td class="py-2.5 px-4">${escapeHtml(s.defaultDiscipline)}</td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                `;
+            } else if (tab === 'participants') {
+                container.innerHTML = EVENT_NAMES.map(evName => {
+                    const regs = (clubStore.registrations && clubStore.registrations[evName]) || [];
+                    return `
+                        <div class="mb-6 last:mb-0">
+                            <h3 class="text-base font-bold text-slate-900 mb-2">${escapeHtml(evName)} <span class="text-xs font-semibold text-bssb-blue bg-bssb-light px-2 py-0.5 rounded-full ml-1">${regs.length} gemeldet</span></h3>
+                            ${regs.length === 0
+                                ? '<p class="text-xs text-slate-500">Keine Teilnehmer gemeldet.</p>'
+                                : `<div class="overflow-x-auto border border-slate-200 rounded-xl">
+                                    <table class="w-full text-left text-sm border-collapse">
+                                        <thead class="bg-slate-100 border-b border-slate-200 text-xs uppercase text-slate-600">
+                                            <tr>
+                                                <th class="py-2 px-4">Name</th>
+                                                <th class="py-2 px-4">Vorname</th>
+                                                <th class="py-2 px-4">Jahrgang</th>
+                                                <th class="py-2 px-4">Disziplin</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody class="divide-y divide-slate-200">
+                                            ${regs.map(r => `
+                                                <tr class="bg-white">
+                                                    <td class="py-2 px-4 font-bold text-slate-900">${escapeHtml(r.lastName)}</td>
+                                                    <td class="py-2 px-4">${escapeHtml(r.firstName)}</td>
+                                                    <td class="py-2 px-4 font-mono text-xs">${r.birthYear}</td>
+                                                    <td class="py-2 px-4">${escapeHtml(r.discipline)}</td>
+                                                </tr>
+                                            `).join('')}
+                                        </tbody>
+                                    </table>
+                                </div>`
+                            }
+                        </div>
+                    `;
+                }).join('');
+            } else if (tab === 'password') {
+                container.innerHTML = `
+                    <div class="max-w-lg space-y-4">
+                        <h3 class="text-base font-bold text-slate-900">Passwort zurücksetzen</h3>
+                        <p class="text-sm text-slate-600">
+                            Möchten Sie das Passwort für <strong>${escapeHtml(club.name)}</strong> auf die Standard-Vereinsnummer (<span class="font-mono font-bold">${escapeHtml(adminSelectedClubNumber)}</span>) zurücksetzen?
+                        </p>
+                        <button onclick="resetClubPassword('${escapeHtml(adminSelectedClubNumber)}')" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm shadow-sm transition">
+                            Passwort auf ${escapeHtml(adminSelectedClubNumber)} zurücksetzen
+                        </button>
+                    </div>
+                `;
+            }
+        }
+
+        /**
+         * Setzt das Passwort eines Vereins auf die Vereinsnummer zurück
+         */
+        function resetClubPassword(clubNumber) {
+            const clubStore = ensureClubData(clubNumber);
+            delete clubStore.customPassword;
+            savePortalData();
+            showToast('Passwort für ' + clubNumber + ' wurde auf die Vereinsnummer zurückgesetzt.');
+        }
+
+        /**
+         * Erlaubt einem angemeldeten Verein das Ändern seines eigenen Passworts
+         */
+        function handleChangePassword(event) {
+            event.preventDefault();
+            if (!currentClub) return;
+
+            const oldPw = document.getElementById('old-password').value.trim();
+            const newPw = document.getElementById('new-password').value.trim();
+
+            if (oldPw !== getClubPassword(currentClub.number)) {
+                showToast('Das aktuelle Passwort ist nicht korrekt.');
+                return;
+            }
+            if (newPw.length < 4) {
+                showToast('Das neue Passwort muss mindestens 4 Zeichen lang sein.');
+                return;
+            }
+
+            const clubStore = ensureClubData(currentClub.number);
+            clubStore.customPassword = newPw;
+            savePortalData();
+            document.getElementById('change-password-form').reset();
+            showToast('Ihr Passwort wurde erfolgreich geändert.');
+        }
+
+        /**
+         * Öffnet die Detailansicht einer Veranstaltung (prüft vorher den Freigabestatus)
+         */
+        function openEventDetail(eventName) {
+            if (!currentClub) return;
+            const status = getEventStatus();
+            if (status[eventName] === false) {
+                showToast('Die Meldung für „' + eventName + '“ ist derzeit geschlossen.');
+                return;
+            }
+            currentEventName = eventName;
+            document.getElementById('detail-club-label').textContent = currentClub.name + ' (' + currentClub.number + ')';
+            document.getElementById('detail-event-title').textContent = eventName + ' – Teilnehmermeldung';
+            renderRegistrationsTable();
+            navigateTo('event-detail');
         }
 
         /**
